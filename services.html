@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Infinity Bank of India</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>Infinity Bank of India</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="services.html" class="nav-link active">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Banking Services</h1>
+            <p>Comprehensive financial solutions for all your banking needs</p>
+        </div>
+    </section>
+
+    <!-- Account Services -->
+    <section class="account-services">
+        <div class="container">
+            <h2 class="section-title">Account Services</h2>
+            <div class="service-details-grid">
+                <div class="service-detail-card">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Account Creation</h3>
+                    <p>Open your savings or current account with minimal documentation and instant activation.</p>
+                    <ul class="service-features">
+                        <li>Zero balance savings account</li>
+                        <li>Current account for businesses</li>
+                        <li>Student savings account</li>
+                        <li>Senior citizen account</li>
+                    </ul>
+                    <div class="service-actions">
+                        <a href="account-creation.html"><button class="btn btn-primary">Apply Now</button></a>
+                        <button class="btn btn-outline">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Money Transfer</h3>
+                    <p>Transfer money instantly to any bank account with our secure and fast transfer services.</p>
+                    <ul class="service-features">
+                        <li>NEFT & RTGS transfers</li>
+                        <li>UPI payments</li>
+                        <li>International wire transfers</li>
+                        <li>Mobile banking transfers</li>
+                    </ul>
+                    <div class="service-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='login.html?returnUrl=money-transfer.html&reason=transaction_access'">Transfer Now</button>
+                        <button class="btn btn-outline">View Charges</button>
+                    </div>
+                </div>
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Transaction History</h3>
+                    <p>Access your complete transaction history with detailed statements and analytics.</p>
+                    <ul class="service-features">
+                        <li>Real-time transaction updates</li>
+                        <li>Monthly statements</li>
+                        <li>Category-wise spending analysis</li>
+                        <li>Export to Excel/PDF</li>
+                    </ul>
+                    <div class="service-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='login.html?returnUrl=transaction-history.html&reason=transaction_access'">View History</button>
+                        <button class="btn btn-outline">Download Statement</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Services -->
+    <section class="loan-services">
+        <div class="container">
+            <h2 class="section-title">Loan Services</h2>
+            <div class="loan-types-grid">
+                <div class="loan-type-card">
+                    <div class="loan-type-header">
+                        <div class="loan-type-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3>Car Loan</h3>
+                        <p class="loan-rate">Starting from 7.5% p.a.</p>
+                    </div>
+                    <div class="loan-type-content">
+                        <ul class="loan-type-features">
+                            <li>Up to 90% financing</li>
+                            <li>Tenure up to 7 years</li>
+                            <li>Quick approval in 48 hours</li>
+                            <li>Competitive interest rates</li>
+                            <li>Minimal documentation</li>
+                        </ul>
+                        <div class="loan-type-eligibility">
+                            <h4>Eligibility</h4>
+                            <p>Age: 21-65 years, Monthly Income: ₹25,000+</p>
+                        </div>
+                        <button class="btn btn-primary loan-apply-btn">Apply for Car Loan</button>
+                    </div>
+                </div>
+
+                <div class="loan-type-card">
+                    <div class="loan-type-header">
+                        <div class="loan-type-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Home Loan</h3>
+                        <p class="loan-rate">Starting from 6.8% p.a.</p>
+                    </div>
+                    <div class="loan-type-content">
+                        <ul class="loan-type-features">
+                            <li>Up to 85% financing</li>
+                            <li>Tenure up to 30 years</li>
+                            <li>Tax benefits under Section 80C</li>
+                            <li>Balance transfer facility</li>
+                            <li>Part prepayment allowed</li>
+                        </ul>
+                        <div class="loan-type-eligibility">
+                            <h4>Eligibility</h4>
+                            <p>Age: 23-62 years, Monthly Income: ₹35,000+</p>
+                        </div>
+                        <button class="btn btn-primary loan-apply-btn">Apply for Home Loan</button>
+                    </div>
+                </div>
+
+                <div class="loan-type-card">
+                    <div class="loan-type-header">
+                        <div class="loan-type-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Personal Loan</h3>
+                        <p class="loan-rate">Starting from 10.5% p.a.</p>
+                    </div>
+                    <div class="loan-type-content">
+                        <ul class="loan-type-features">
+                            <li>No collateral required</li>
+                            <li>Instant approval</li>
+                            <li>Flexible EMI options</li>
+                            <li>Amount up to ₹40 lakhs</li>
+                            <li>Minimal documentation</li>
+                        </ul>
+                        <div class="loan-type-eligibility">
+                            <h4>Eligibility</h4>
+                            <p>Age: 21-60 years, Monthly Income: ₹20,000+</p>
+                        </div>
+                        <button class="btn btn-primary loan-apply-btn">Apply for Personal Loan</button>
+                    </div>
+                </div>
+
+                <div class="loan-type-card">
+                    <div class="loan-type-header">
+                        <div class="loan-type-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Health Loan</h3>
+                        <p class="loan-rate">Starting from 9.5% p.a.</p>
+                    </div>
+                    <div class="loan-type-content">
+                        <ul class="loan-type-features">
+                            <li>Medical emergency coverage</li>
+                            <li>Cashless facility at network hospitals</li>
+                            <li>Quick disbursement</li>
+                            <li>Flexible repayment</li>
+                            <li>No prepayment charges</li>
+                        </ul>
+                        <div class="loan-type-eligibility">
+                            <h4>Eligibility</h4>
+                            <p>Age: 21-65 years, Monthly Income: ₹15,000+</p>
+                        </div>
+                        <button class="btn btn-primary loan-apply-btn">Apply for Health Loan</button>
+                    </div>
+                </div>
+
+                <div class="loan-type-card">
+                    <div class="loan-type-header">
+                        <div class="loan-type-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Business Loan</h3>
+                        <p class="loan-rate">Starting from 8.5% p.a.</p>
+                    </div>
+                    <div class="loan-type-content">
+                        <ul class="loan-type-features">
+                            <li>Working capital financing</li>
+                            <li>Equipment purchase loans</li>
+                            <li>Business expansion loans</li>
+                            <li>Overdraft facility</li>
+                            <li>Collateral-free options available</li>
+                        </ul>
+                        <div class="loan-type-eligibility">
+                            <h4>Eligibility</h4>
+                            <p>Business vintage: 2+ years, Annual turnover: ₹10 lakhs+</p>
+                        </div>
+                        <button class="btn btn-primary loan-apply-btn">Apply for Business Loan</button>
+                    </div>
+                </div>
+                
+                <div class="loan-type-card" data-loan-type="education">
+                    <div class="loan-type-header">
+                        <div class="loan-type-icon">
+                             <i class="fas fa-graduation-cap"></i>
+                        </div>
+                            <h3>Education Loan</h3>
+                            <p class="loan-rate">Starting from 8.0% p.a.</p>
+                        </div>
+                        <div class="loan-type-content">
+                            <ul class="loan-type-features">
+                                <li>100% fee financing</li>
+                                <li>Study abroad programs covered</li>
+                                <li>Moratorium period available</li>
+                                <li>Tax benefits under Section 80E</li>
+                                <li>Parent/Guardian as co-applicant</li>
+                            </ul>
+                            <div class="loan-type-eligibility">
+                                <h4>Eligibility</h4>
+                                <p>Age: 18-35 years, Admission confirmed</p>
+                            </div>
+                            <button class="btn btn-primary loan-apply-btn">Select Education Loan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Card Services -->
+    <section class="card-services">
+        <div class="container">
+            <h2 class="section-title">Credit & Debit Cards</h2>
+            <div class="card-types-grid">
+                <div class="card-type-section">
+                    <h3>Credit Cards</h3>
+                    <div class="cards-grid">
+                        <div class="card-product">
+                            <div class="card-visual">
+                                <i class="fas fa-credit-card"></i>
+                                <span class="card-name">Infinity Platinum</span>
+                            </div>
+                            <div class="card-details">
+                                <ul>
+                                    <li>5% cashback on fuel</li>
+                                    <li>2% reward points on all purchases</li>
+                                    <li>Complimentary airport lounge access</li>
+                                    <li>No annual fee for first year</li>
+                                </ul>
+                                <button class="btn btn-primary card-apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+
+                        <div class="card-product">
+                            <div class="card-visual">
+                                <i class="fas fa-credit-card"></i>
+                                <span class="card-name">Infinity Gold</span>
+                            </div>
+                            <div class="card-details">
+                                <ul>
+                                    <li>3% cashback on dining</li>
+                                    <li>1.5% reward points on shopping</li>
+                                    <li>Movie ticket discounts</li>
+                                    <li>Travel insurance coverage</li>
+                                </ul>
+                                <button class="btn btn-primary card-apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+
+                        <div class="card-product">
+                            <div class="card-visual">
+                                <i class="fas fa-credit-card"></i>
+                                <span class="card-name">Infinity Classic</span>
+                            </div>
+                            <div class="card-details">
+                                <ul>
+                                    <li>1% cashback on all purchases</li>
+                                    <li>EMI conversion facility</li>
+                                    <li>Online shopping discounts</li>
+                                    <li>Fraud protection</li>
+                                </ul>
+                                <button class="btn btn-primary card-apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-type-section">
+                    <h3>Debit Cards</h3>
+                    <div class="cards-grid">
+                        <div class="card-product">
+                            <div class="card-visual">
+                                <i class="fas fa-wallet"></i>
+                                <span class="card-name">Infinity Platinum Debit</span>
+                            </div>
+                            <div class="card-details">
+                                <ul>
+                                    <li>International usage enabled</li>
+                                    <li>Contactless payments</li>
+                                    <li>Free ATM transactions</li>
+                                    <li>Purchase protection insurance</li>
+                                </ul>
+                                <button class="btn btn-primary card-apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+
+                        <div class="card-product">
+                            <div class="card-visual">
+                                <i class="fas fa-wallet"></i>
+                                <span class="card-name">Infinity Classic Debit</span>
+                            </div>
+                            <div class="card-details">
+                                <ul>
+                                    <li>Domestic transactions</li>
+                                    <li>ATM and POS usage</li>
+                                    <li>Online shopping enabled</li>
+                                    <li>SMS alerts for all transactions</li>
+                                </ul>
+                                <button class="btn btn-primary card-apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Services -->
+    <section class="digital-services">
+        <div class="container">
+            <h2 class="section-title">Digital Banking Services</h2>
+            <div class="digital-grid">
+                <div class="digital-service-card">
+                    <div class="digital-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Banking</h3>
+                    <p>Complete banking at your fingertips with our award-winning mobile app</p>
+                    <ul>
+                        <li>Account balance inquiry</li>
+                        <li>Fund transfers</li>
+                        <li>Bill payments</li>
+                        <li>Investment services</li>
+                    </ul>
+                    <div class="app-downloads">
+                        <button class="btn btn-outline">
+                            <i class="fab fa-apple"></i> Download for iOS
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fab fa-android"></i> Download for Android
+                        </button>
+                    </div>
+                </div>
+
+                <div class="digital-service-card">
+                    <div class="digital-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Internet Banking</h3>
+                    <p>Secure and convenient online banking from anywhere, anytime</p>
+                    <ul>
+                        <li>24/7 account access</li>
+                        <li>Online loan applications</li>
+                        <li>Investment management</li>
+                        <li>Tax payments</li>
+                    </ul>
+                    <div class="service-actions">
+                        <button class="btn btn-primary">Login to NetBanking</button>
+                        <button class="btn btn-outline">Register Now</button>
+                    </div>
+                </div>
+
+                <div class="digital-service-card">
+                    <div class="digital-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>UPI Payments</h3>
+                    <p>Instant payments using UPI with Infinity Pay</p>
+                    <ul>
+                        <li>Scan & pay</li>
+                        <li>Split bills</li>
+                        <li>Request money</li>
+                        <li>Merchant payments</li>
+                    </ul>
+                    <div class="service-actions">
+                        <button class="btn btn-primary">Setup UPI</button>
+                        <button class="btn btn-outline">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Support -->
+    <section class="customer-support">
+        <div class="container">
+            <h2 class="section-title">24/7 Customer Support</h2>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone Support</h3>
+                    <p>Call us anytime for immediate assistance</p>
+                    <a href="tel:1800-123-INFINITY" class="support-contact">1800-123-INFINITY</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Instant chat support on our website and mobile app</p>
+                    <button class="btn btn-primary">Start Chat</button>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Support</h3>
+                    <p>Send us your queries and get detailed responses</p>
+                    <a href="mailto:support@infinitybank.in" class="support-contact">support@infinitybank.in</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Branch Locator</h3>
+                    <p>Find the nearest branch or ATM</p>
+                    <button class="btn btn-primary">Find Branch</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-university"></i>
+                        <span>Infinity Bank of India</span>
+                    </div>
+                    <p>Your trusted banking partner since 1999. We provide comprehensive financial solutions to help you achieve your dreams.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="account-creation.html">Account Opening</a></li>
+                        <li><a href="loan-application.html">Loans</a></li>
+                        <li><a href="credit-card-application.html">Credit Cards</a></li>
+                        <li><a href="debit-card-application.html">Debit Cards</a></li>
+                        <li><a href="internet-banking-login.html">Internet Banking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800 5700</li>
+                        <li><i class="fas fa-envelope"></i> info@infinitybank.in</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Infinity Bank of India. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

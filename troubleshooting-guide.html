@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Viewer Troubleshooting Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        .step {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+        .step h3 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+        .url {
+            background: #f0f0f0;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+        .success {
+            background: #d1fae5;
+            color: #047857;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .error {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Database Viewer Troubleshooting Guide</h1>
+    
+    <div class="step">
+        <h3>Step 1: Check Server Status</h3>
+        <p>First, make sure your backend server is running:</p>
+        <ul>
+            <li>Look for this message in your terminal: "✅ Connected to MongoDB successfully!"</li>
+            <li>Server should be running on: <span class="url">http://localhost:3000</span></li>
+        </ul>
+    </div>
+    
+    <div class="step">
+        <h3>Step 2: Test Database Viewer</h3>
+        <p>Open your browser and go to:</p>
+        <div class="url">http://localhost:3000/database-viewer</div>
+        <p>You should see the Database Viewer interface with these buttons:</p>
+        <ul>
+            <li>📋 View All Applications</li>
+            <li>📊 View Statistics</li>
+            <li>🔄 Refresh Data</li>
+            <li>➕ Generate Test Data</li>
+            <li>📶 Test Connection</li>
+        </ul>
+    </div>
+    
+    <div class="step">
+        <h3>Step 3: Test Connection</h3>
+        <p>Click the "📶 Test Connection" button first. You should see:</p>
+        <div class="success">✅ Connection Successful! Server is running and responsive</div>
+        <p>If you see an error instead, check that your server is running.</p>
+    </div>
+    
+    <div class="step">
+        <h3>Step 4: Generate Test Data</h3>
+        <p>If you don't have any account data yet:</p>
+        <ol>
+            <li>Click "➕ Generate Test Data"</li>
+            <li>Confirm when prompted</li>
+            <li>It will create 3 sample accounts</li>
+            <li>Then click "📋 View All Applications"</li>
+        </ol>
+    </div>
+    
+    <div class="step">
+        <h3>Step 5: Create Real Account</h3>
+        <p>To create a real account and see it in the database:</p>
+        <ol>
+            <li>Open: <span class="url">account-creation.html</span> in your browser</li>
+            <li>Fill out all 4 steps of the form</li>
+            <li>Submit the application</li>
+            <li>You'll see the bank account book</li>
+            <li>Then check the database viewer to see your data</li>
+        </ol>
+    </div>
+    
+    <div class="step">
+        <h3>Common Issues & Solutions</h3>
+        
+        <h4>🔴 Problem: "Cannot connect to server"</h4>
+        <p><strong>Solution:</strong> Make sure the backend server is running. Run this command:</p>
+        <div class="url">node "database\ac-Backend Server.js"</div>
+        
+        <h4>🔴 Problem: "No applications found"</h4>
+        <p><strong>Solution:</strong> The database is empty. Either:</p>
+        <ul>
+            <li>Click "Generate Test Data" to create sample accounts</li>
+            <li>Create a real account using the account creation form</li>
+        </ul>
+        
+        <h4>🔴 Problem: Browser won't load the page</h4>
+        <p><strong>Solution:</strong> Check these URLs work:</p>
+        <ul>
+            <li><span class="url">http://localhost:3000/api/health</span> - Should show server status</li>
+            <li><span class="url">http://localhost:3000/database-viewer</span> - Should show the viewer</li>
+        </ul>
+        
+        <h4>🔴 Problem: Data appears but looks wrong</h4>
+        <p><strong>Solution:</strong> Click "🔄 Refresh Data" to reload from database.</p>
+    </div>
+    
+    <div class="step">
+        <h3>Quick Test URLs</h3>
+        <p>Test these URLs in your browser to diagnose issues:</p>
+        <ul>
+            <li><a href="http://localhost:3000/api/health" target="_blank">http://localhost:3000/api/health</a> - Server health check</li>
+            <li><a href="http://localhost:3000/api/applications" target="_blank">http://localhost:3000/api/applications</a> - Raw application data</li>
+            <li><a href="http://localhost:3000/api/stats" target="_blank">http://localhost:3000/api/stats</a> - Database statistics</li>
+            <li><a href="http://localhost:3000/database-viewer" target="_blank">http://localhost:3000/database-viewer</a> - Database viewer interface</li>
+        </ul>
+    </div>
+    
+    <div class="success">
+        <h3>✅ Everything Working?</h3>
+        <p>If all steps work, you should be able to:</p>
+        <ul>
+            <li>See the database viewer interface</li>
+            <li>View all applications with full details</li>
+            <li>See statistics about your database</li>
+            <li>Search for specific accounts</li>
+            <li>Create new accounts and see them appear</li>
+        </ul>
+    </div>
+</body>
+</html>

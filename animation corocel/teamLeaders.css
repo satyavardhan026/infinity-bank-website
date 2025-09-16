@@ -1,0 +1,541 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3e 25%, #2d2d5f 50%, #1e1e4a 75%, #0a0a1f 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #ffffff;
+}
+
+/* Leadership Section */
+.leadership-section {
+    padding: 40px 20px;
+    min-height: 130vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    z-index: 10;
+}
+
+.section-header h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #4facfe 0%, #00f2fe 50%, #4facfe 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 20px rgba(79, 172, 254, 0.3);
+}
+
+.section-header p {
+    font-size: 1.4rem;
+    color: #b8c5d1;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Carousel Container - Centered 1500px x 600px */
+.carousel-container {
+    width: 1500px;
+    height: 600px;
+    position: relative;
+    perspective: 2000px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* Leadership Cards - 3D Design */
+.leadership-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: none; /* GSAP will handle transitions */
+    opacity: 0;
+    visibility: hidden;
+}
+
+.leadership-card.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 5;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 
+        0 30px 80px rgba(0, 0, 0, 0.4),
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        inset 0 2px 0 rgba(255, 255, 255, 0.1),
+        0 0 100px rgba(79, 172, 254, 0.2);
+}
+
+.card-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(30, 42, 74, 0.95) 0%, 
+        rgba(36, 52, 86, 0.95) 50%, 
+        rgba(30, 42, 74, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(79, 172, 254, 0.3);
+}
+
+.card-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    gap: 80px;
+    z-index: 2;
+}
+
+/* Leader Image Section */
+.leader-image {
+    position: relative;
+    width: 400px;
+    height: 480px;
+    flex-shrink: 0;
+    border-radius: 25px;
+    overflow: hidden;
+    transform: translateZ(50px);
+}
+
+.leader-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+    filter: brightness(1.1) contrast(1.1);
+}
+
+.leadership-card:hover .leader-image img {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.1) 30%,
+        rgba(0, 0, 0, 0.3) 70%,
+        rgba(79, 172, 254, 0.4) 100%
+    );
+}
+
+/* Leader Information */
+.leader-info {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 20px;
+}
+
+.leader-details h2 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.leader-details h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #4facfe;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.leader-details h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    border-radius: 2px;
+}
+
+.leader-description {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #b8c5d1;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+/* Leader Statistics */
+.leader-stats {
+    display: flex;
+    gap: 50px;
+    margin-top: auto;
+}
+
+.stat {
+    text-align: center;
+    padding: 20px;
+    background: rgba(79, 172, 254, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.stat:hover {
+    background: rgba(79, 172, 254, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #4facfe;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 1rem;
+    color: #b8c5d1;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Carousel Controls */
+.carousel-controls {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: rgba(30, 42, 74, 0.9);
+    padding: 25px 40px;
+    border-radius: 60px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.control-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(79, 172, 254, 0.5);
+    background: linear-gradient(45deg, #5bbdff, #1ff3fe);
+}
+
+.control-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Card Indicators */
+.card-indicators {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.indicator.active {
+    background: linear-gradient(45deg, rgba(79, 172, 254, 0.3), rgba(0, 242, 254, 0.3));
+    border: 1px solid rgba(79, 172, 254, 0.5);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(79, 172, 254, 0.3);
+}
+
+.indicator:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.indicator-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.indicator.active .indicator-label {
+    color: #4facfe;
+}
+
+/* Hover Effects for Cards */
+.leadership-card:hover .card-inner {
+    transform: translateY(-10px) rotateX(2deg);
+    box-shadow: 
+        0 40px 100px rgba(0, 0, 0, 0.5),
+        0 20px 50px rgba(0, 0, 0, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.15),
+        0 0 120px rgba(79, 172, 254, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1600px) {
+    .carousel-container {
+        width: 90vw;
+        max-width: 1400px;
+    }
+    
+    .section-header h1 {
+        font-size: 3.5rem;
+    }
+    
+    .card-content {
+        padding: 50px;
+        gap: 60px;
+    }
+    
+    .leader-image {
+        width: 350px;
+        height: 420px;
+    }
+    
+    .leader-details h2 {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 1200px) {
+    .carousel-container {
+        width: 95vw;
+        height: 500px;
+    }
+    
+    .card-content {
+        padding: 40px;
+        gap: 40px;
+    }
+    
+    .leader-image {
+        width: 300px;
+        height: 380px;
+    }
+    
+    .leader-details h2 {
+        font-size: 2.5rem;
+    }
+    
+    .leader-details h3 {
+        font-size: 1.5rem;
+    }
+    
+    .leader-description {
+        font-size: 1.1rem;
+    }
+    
+    .leader-stats {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        width: 95vw;
+        height: auto;
+        min-height: 600px;
+    }
+    
+    .card-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+        gap: 30px;
+    }
+    
+    .leader-image {
+        width: 250px;
+        height: 300px;
+        margin: 0 auto;
+    }
+    
+    .section-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .leader-details h2 {
+        font-size: 2rem;
+    }
+    
+    .leader-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+    
+    .carousel-controls {
+        flex-wrap: wrap;
+        gap: 20px;
+        bottom: -120px;
+        padding: 20px;
+    }
+    
+    .card-indicators {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        height: auto;
+        min-height: 550px;
+    }
+    
+    .card-content {
+        padding: 20px;
+    }
+    
+    .leader-image {
+        width: 200px;
+        height: 250px;
+    }
+    
+    .leader-details h2 {
+        font-size: 1.8rem;
+    }
+    
+    .leader-details h3 {
+        font-size: 1.2rem;
+    }
+    
+    .leader-description {
+        font-size: 1rem;
+    }
+    
+    .stat {
+        padding: 15px;
+        min-width: 120px;
+    }
+    
+    .stat-number {
+        font-size: 1.8rem;
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(79, 172, 254, 0.3);
+    border-radius: 50%;
+    border-top-color: #4facfe;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Card entrance animation */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(100px) rotateY(-15deg) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0deg) scale(1);
+    }
+}
+
+.leadership-card.entering {
+    animation: cardEntrance 0.8s ease-out forwards;
+}
+
+/* Card exit animation */
+@keyframes cardExit {
+    from {
+        opacity: 1;
+        transform: translateX(0) rotateY(0deg) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-100px) rotateY(15deg) scale(0.9);
+    }
+}
+
+.leadership-card.exiting {
+    animation: cardExit 0.6s ease-in forwards;
+}

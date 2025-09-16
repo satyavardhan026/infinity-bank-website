@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Form Test - Infinity Bank</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .btn {
+            padding: 12px 24px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        #loan-application, #application-success {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+        #loan-application {
+            background: #e7f3ff;
+        }
+        #application-success {
+            background: #d4edda;
+            display: none;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Loan Certificate Test Page</h1>
+    <p>This page will test the loan form submission and certificate display functionality.</p>
+
+    <!-- Test Buttons -->
+    <div class="test-section">
+        <h3>🎯 Direct Test Controls</h3>
+        <button id="testShowCertificate" class="btn btn-primary">Show Certificate Directly</button>
+        <button id="testHideForm" class="btn btn-secondary">Hide Form Only</button>
+        <button id="testReset" class="btn btn-secondary">Reset View</button>
+    </div>
+
+    <!-- Simplified Loan Application Form -->
+    <section id="loan-application">
+        <h2>📋 Loan Application Form</h2>
+        <form id="loanApplicationForm">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="fullName" value="Test User" required>
+            </div>
+            <div class="form-group">
+                <label>Mobile Number *</label>
+                <input type="tel" name="mobileNumber" value="9876543210" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" name="emailAddress" value="test@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Loan Amount *</label>
+                <input type="number" name="loanAmount" value="500000" required>
+            </div>
+            <div class="form-group">
+                <label>Loan Tenure (Years) *</label>
+                <select name="loanTenure" required>
+                    <option value="5" selected>5 Years</option>
+                    <option value="7">7 Years</option>
+                    <option value="10">10 Years</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="termsAccepted" checked> 
+                    I accept the terms and conditions
+                </label>
+            </div>
+            <button type="submit" id="submitApplication" class="btn btn-primary">
+                <span class="btn-text">Submit Application</span>
+                <div class="btn-loader" style="display: none;">Loading...</div>
+            </button>
+        </form>
+    </section>
+
+    <!-- Certificate Section -->
+    <section id="application-success" style="display: none;">
+        <div class="loan-certificate">
+            <div class="certificate-header">
+                <div class="bank-logo">
+                    <h1>🏦 INFINITY BANK OF INDIA</h1>
+                </div>
+                <div class="certificate-title">
+                    <h2>🏆 LOAN APPLICATION CERTIFICATE</h2>
+                    <div class="success-badge">
+                        ✅ SUCCESSFULLY SUBMITTED
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-body">
+                <div class="certificate-info">
+                    <p class="certificate-text">
+                        This is to certify that the loan application has been successfully submitted and received by Infinity Bank of India.
+                    </p>
+                </div>
+
+                <div class="application-details-grid">
+                    <div class="detail-section">
+                        <h3>👤 Applicant Information</h3>
+                        <div class="detail-row">
+                            <span class="label">Full Name:</span>
+                            <span class="value" id="cert-applicantName">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Mobile Number:</span>
+                            <span class="value" id="cert-mobileNumber">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Email Address:</span>
+                            <span class="value" id="cert-emailAddress">-</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>💰 Loan Details</h3>
+                        <div class="detail-row">
+                            <span class="label">Application Reference:</span>
+                            <span class="value highlight" id="applicationRef">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Loan Type:</span>
+                            <span class="value" id="successLoanType">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Applied Amount:</span>
+                            <span class="value highlight" id="successLoanAmount">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Loan Tenure:</span>
+                            <span class="value" id="cert-loanTenure">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Estimated EMI:</span>
+                            <span class="value highlight" id="cert-estimatedEMI">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="certificate-footer">
+                    <div class="issue-date">
+                        <p><strong>Issue Date:</strong> <span id="certificateDate">-</span></p>
+                        <p><strong>Valid Until:</strong> <span id="validityDate">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-actions">
+                <button class="btn btn-primary" onclick="window.print()">
+                    📄 Download Certificate
+                </button>
+                <button class="btn btn-secondary" onclick="location.reload()">
+                    🔄 Test Again
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Test Loan Application System
+        class TestLoanApp {
+            constructor() {
+                this.selectedLoanType = 'car';
+                this.calculatedEMI = 9500;
+                this.init();
+            }
+
+            init() {
+                console.log('🧪 Test Loan App initialized');
+                
+                // Bind form submission
+                const form = document.getElementById('loanApplicationForm');
+                if (form) {
+                    form.addEventListener('submit', (e) => this.handleSubmission(e));
+                    console.log('✅ Form submission handler attached');
+                } else {
+                    console.error('❌ Form not found!');
+                }
+
+                // Bind test buttons
+                document.getElementById('testShowCertificate').addEventListener('click', () => {
+                    this.showCertificateDirectly();
+                });
+
+                document.getElementById('testHideForm').addEventListener('click', () => {
+                    document.getElementById('loan-application').style.display = 'none';
+                });
+
+                document.getElementById('testReset').addEventListener('click', () => {
+                    document.getElementById('loan-application').style.display = 'block';
+                    document.getElementById('application-success').style.display = 'none';
+                });
+            }
+
+            async handleSubmission(e) {
+                console.log('🚀 Form submission started');
+                e.preventDefault();
+
+                // Collect form data
+                const formData = new FormData(document.getElementById('loanApplicationForm'));
+                console.log('📊 Form data:', Array.from(formData.entries()));
+
+                // Build application data
+                const applicationData = {
+                    fullName: formData.get('fullName'),
+                    mobileNumber: formData.get('mobileNumber'),
+                    emailAddress: formData.get('emailAddress'),
+                    loanAmount: parseInt(formData.get('loanAmount')),
+                    loanTenure: parseInt(formData.get('loanTenure'))
+                };
+
+                console.log('📋 Application data:', applicationData);
+
+                // Create mock result
+                const result = {
+                    applicationDetails: {
+                        applicationId: 'TEST-LOAN-' + Date.now(),
+                        loanAmount: applicationData.loanAmount,
+                        estimatedEMI: this.calculatedEMI
+                    }
+                };
+
+                // Hide form and show certificate
+                console.log('🔄 Switching from form to certificate...');
+                
+                document.getElementById('loan-application').style.display = 'none';
+                console.log('✅ Form hidden');
+                
+                document.getElementById('application-success').style.display = 'block';
+                console.log('✅ Certificate shown');
+
+                // Populate certificate
+                this.populateLoanCertificate(applicationData, result);
+
+                // Scroll to certificate
+                document.getElementById('application-success').scrollIntoView({ behavior: 'smooth' });
+                
+                console.log('🎉 Form submission completed successfully!');
+            }
+
+            showCertificateDirectly() {
+                console.log('🎯 Direct certificate test');
+                
+                const mockData = {
+                    fullName: 'Test User',
+                    mobileNumber: '9876543210',
+                    emailAddress: 'test@example.com',
+                    loanAmount: 500000,
+                    loanTenure: 5
+                };
+
+                const mockResult = {
+                    applicationDetails: {
+                        applicationId: 'DIRECT-TEST-' + Date.now(),
+                        loanAmount: 500000,
+                        estimatedEMI: 9500
+                    }
+                };
+
+                document.getElementById('application-success').style.display = 'block';
+                this.populateLoanCertificate(mockData, mockResult);
+                console.log('✅ Certificate displayed directly');
+            }
+
+            populateLoanCertificate(applicationData, responseData) {
+                console.log('📜 Populating certificate...');
+                
+                // Populate applicant information
+                document.getElementById('cert-applicantName').textContent = applicationData.fullName;
+                document.getElementById('cert-mobileNumber').textContent = applicationData.mobileNumber;
+                document.getElementById('cert-emailAddress').textContent = applicationData.emailAddress;
+                
+                // Populate loan details
+                document.getElementById('applicationRef').textContent = responseData.applicationDetails.applicationId;
+                document.getElementById('successLoanType').textContent = 'Car Loan';
+                document.getElementById('successLoanAmount').textContent = `₹${applicationData.loanAmount.toLocaleString()}`;
+                document.getElementById('cert-loanTenure').textContent = `${applicationData.loanTenure} years`;
+                document.getElementById('cert-estimatedEMI').textContent = `₹${responseData.applicationDetails.estimatedEMI.toLocaleString()}`;
+                
+                // Set dates
+                const today = new Date();
+                const validity = new Date(today);
+                validity.setDate(today.getDate() + 30);
+                
+                document.getElementById('certificateDate').textContent = today.toLocaleDateString();
+                document.getElementById('validityDate').textContent = validity.toLocaleDateString();
+                
+                console.log('✅ Certificate populated successfully');
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🌟 Page loaded, initializing test app...');
+            new TestLoanApp();
+        });
+    </script>
+</body>
+</html>

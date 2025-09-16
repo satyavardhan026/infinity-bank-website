@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Registration Connection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .form-test {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 Registration Connection Test</h1>
+        <p>This page will test the connection to the backend server and internet banking registration API.</p>
+        
+        <div id="results"></div>
+        
+        <button onclick="testServerHealth()">Test Server Health</button>
+        <button onclick="testInternetBankingAPI()">Test Internet Banking API</button>
+        <button onclick="testRegistrationSubmission()">Test Registration Submission</button>
+        
+        <div class="form-test">
+            <h3>🎯 Test Registration Form</h3>
+            <input type="text" id="testAccount" placeholder="Account Number" value="INFI123456789">
+            <input type="text" id="testName" placeholder="Full Name" value="Test User">
+            <input type="text" id="testMobile" placeholder="Mobile Number" value="9876543210">
+            <input type="email" id="testEmail" placeholder="Email" value="test@example.com">
+            <input type="date" id="testDOB" value="1990-01-01">
+            <input type="text" id="testUsername" placeholder="Username" value="testuser123">
+            <input type="password" id="testPassword" placeholder="Password" value="TestPass123">
+            <select id="testSecurityQuestion">
+                <option>What is your favorite color?</option>
+                <option>What is your pet's name?</option>
+            </select>
+            <input type="text" id="testSecurityAnswer" placeholder="Security Answer" value="Blue">
+            
+            <button onclick="submitTestRegistration()">Submit Test Registration</button>
+        </div>
+    </div>
+
+    <script>
+        function addResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.innerHTML = `${new Date().toLocaleTimeString()}: ${message}`;
+            results.appendChild(div);
+        }
+
+        async function testServerHealth() {
+            addResult('🔍 Testing server health...', 'info');
+            try {
+                const response = await fetch('http://localhost:3000/api/health');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ Server is healthy! MongoDB: ${data.mongodb}`, 'success');
+                } else {
+                    addResult(`❌ Server health check failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Connection error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testInternetBankingAPI() {
+            addResult('🔍 Testing Internet Banking API...', 'info');
+            try {
+                const response = await fetch('http://localhost:3000/api/internet-banking/registrations');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ Internet Banking API working! Found ${data.count} registrations`, 'success');
+                } else {
+                    addResult(`❌ Internet Banking API failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ API connection error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testRegistrationSubmission() {
+            addResult('🔍 Testing registration endpoint...', 'info');
+            
+            const testData = {
+                accountNumber: 'INFI123456789',
+                fullName: 'Test User',
+                mobileNumber: '9876543210',
+                emailAddress: 'test@example.com',
+                dateOfBirth: '1990-01-01',
+                username: 'testuser123',
+                password: 'TestPass123',
+                securityQuestion: 'What is your favorite color?',
+                securityAnswer: 'Blue'
+            };
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/internet-banking/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ Registration test successful: ${result.message}`, 'success');
+                } else {
+                    addResult(`⚠️ Registration test response: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Registration test error: ${error.message}`, 'error');
+            }
+        }
+
+        async function submitTestRegistration() {
+            addResult('🚀 Submitting test registration with form data...', 'info');
+            
+            const formData = {
+                accountNumber: document.getElementById('testAccount').value,
+                fullName: document.getElementById('testName').value,
+                mobileNumber: document.getElementById('testMobile').value,
+                emailAddress: document.getElementById('testEmail').value,
+                dateOfBirth: document.getElementById('testDOB').value,
+                username: document.getElementById('testUsername').value,
+                password: document.getElementById('testPassword').value,
+                securityQuestion: document.getElementById('testSecurityQuestion').value,
+                securityAnswer: document.getElementById('testSecurityAnswer').value
+            };
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/internet-banking/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    addResult(`🎉 Form registration successful: ${result.message}`, 'success');
+                } else {
+                    addResult(`📝 Form registration response: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Form registration error: ${error.message}`, 'error');
+            }
+        }
+
+        // Auto-run basic tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(testServerHealth, 500);
+            setTimeout(testInternetBankingAPI, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Banking Registration - Infinity Bank</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <style>
+
+        :root{
+            --text-color:#000;
+        }
+        .registration-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1f2937;
+            padding: 60px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .registration-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .registration-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .registration-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .bank-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .bank-logo i {
+            font-size: 40px;
+        }
+
+        .bank-name {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .registration-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .registration-subtitle {
+            color: #7f8c8d;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+         #registrationForm label{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var( --text-color);
+            font-size: 14px;
+        }
+
+        .form-input  {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fff;
+            color: #000;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #1f2937;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #e74c3c;
+        }
+
+        .form-input.success {
+            border-color: #27ae60;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .input-icon.success {
+            color: #27ae60;
+        }
+
+        .input-icon.error {
+            color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .password-toggle:hover {
+            color: #667eea;
+        }
+
+        .password-strength {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak { background: #e74c3c; }
+        .strength-fair { background: #f39c12; }
+        .strength-good { background: #f1c40f; }
+        .strength-strong { background: #27ae60; }
+
+        .strength-text {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .account-verification {
+            
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .verification-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            margin: 20px 0;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            margin-top: 5px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-wrapper label {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #5a6c7d;
+        }
+
+        .register-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #5a67d8, #6b4f9a);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .register-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-loader {
+            display: none;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 1s linear infinite;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .security-features {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        .security-title {
+            font-weight: 600;
+            color: #27ae60;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .security-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .security-list li {
+            padding: 5px 0;
+            color: #2c3e50;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .security-list i {
+            color: #27ae60;
+            font-size: 12px;
+        }
+
+        .success-section {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .credentials-display {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px dashed #667eea;
+        }
+
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .credential-item:last-child {
+            border-bottom: none;
+        }
+
+        .credential-label {
+            font-weight: 600;
+            color: #5a6c7d;
+        }
+
+        .credential-value {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .registration-hero {
+                padding: 40px 0;
+            }
+            
+            .registration-card {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+	    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>Infinity Bank of India</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link active">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="services.html" class="nav-link">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+	
+    <!-- Registration Section -->
+    <section class="registration-hero">
+        <div class="registration-container">
+            <div class="registration-card">
+                <div id="registration-form">
+                    <div class="registration-header">
+                        <div class="bank-logo">
+                            <i class="fas fa-university"></i>
+                            <span class="bank-name">Infinity Bank</span>
+                        </div>
+                        <h2 class="registration-title">Internet Banking Registration</h2>
+                        <p class="registration-subtitle">Set up your online banking credentials</p>
+                    </div>
+
+                    <form id="registrationForm">
+                        <!-- Account Verification -->
+                        <div class="account-verification">
+                            <div class="verification-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Account Verification
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Account Number *</label>
+                                <input type="text" name="accountNumber" id="accountNumber" class="form-input" required maxlength="16" placeholder="Enter your account number (e.g., INFI123456789)">
+                                <div class="error-message" id="accountNumberError"></div>
+                                <div class="success-message" id="accountNumberSuccess"></div>
+                                <small style="color: #718096; font-size: 12px; margin-top: 5px; display: block;">
+                                    💡 Use the account number from your account creation page (starts with INFI)
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Mobile Number (Registered with Bank) *</label>
+                                <input type="tel" name="mobileNumber" id="mobileNumber" class="form-input" required maxlength="10">
+                                <div class="error-message" id="mobileNumberError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Full Name (As per Bank Records) *</label>
+                                <input type="text" name="fullName" id="fullName" class="form-input" required placeholder="Enter your full name as per bank records">
+                                <div class="error-message" id="fullNameError"></div>
+                                <div class="success-message" id="fullNameSuccess"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Email Address (Registered with Bank) *</label>
+                                <input type="email" name="emailAddress" id="emailAddress" class="form-input" required placeholder="Enter your registered email address">
+                                <div class="error-message" id="emailAddressError"></div>
+                                <div class="success-message" id="emailAddressSuccess"></div>
+                            </div>
+                        </div>
+
+                        <!-- Login Credentials Setup -->
+                        <div class="form-group">
+                            <label class="form-label">Create User ID *</label>
+                            <input type="text" name="userId" id="userId" class="form-input" required minlength="6" maxlength="20">
+                            <div class="error-message" id="userIdError"></div>
+                            <div class="success-message" id="userIdSuccess"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Create Login Password *</label>
+                            <div style="position: relative;">
+                                <input type="password" name="loginPassword" id="loginPassword" class="form-input" required minlength="8" maxlength="20">
+                                <i class="fas fa-eye password-toggle" id="passwordToggle1"></i>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthBar"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText">Password strength</div>
+                            </div>
+                            <div class="error-message" id="loginPasswordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Login Password *</label>
+                            <div style="position: relative;">
+                                <input type="password" name="confirmPassword" id="confirmPassword" class="form-input" required>
+                                <i class="fas fa-eye password-toggle" id="passwordToggle2"></i>
+                            </div>
+                            <div class="error-message" id="confirmPasswordError"></div>
+                            <div class="success-message" id="confirmPasswordSuccess"></div>
+                        </div>
+
+
+                        <!-- Terms and Conditions -->
+                        <div class="checkbox-group">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" name="agreeTerms" id="agreeTerms" required>
+                                <label for="agreeTerms">I agree to the <a href="#" style="color: #667eea;">Terms and Conditions</a> and <a href="#" style="color: #667eea;">Privacy Policy</a> of Internet Banking services</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" name="smsAlerts" id="smsAlerts" checked>
+                                <label for="smsAlerts">I agree to receive SMS alerts for banking transactions and security notifications</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" name="emailAlerts" id="emailAlerts" checked>
+                                <label for="emailAlerts">I agree to receive email notifications for account activities and promotional offers</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="register-btn" id="registerBtn">
+                            <span class="btn-text">Register for Internet Banking</span>
+                            <i class="fas fa-spinner btn-loader"></i>
+                        </button>
+                    </form>
+
+                    <!-- Security Features -->
+                    <div class="security-features">
+                        <div class="security-title">
+                            <i class="fas fa-lock"></i>
+                            Your Security is Our Priority
+                        </div>
+                        <ul class="security-list">
+                            <li><i class="fas fa-check-circle"></i> 256-bit SSL encryption</li>
+                            <li><i class="fas fa-check-circle"></i> Two-factor authentication</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time fraud monitoring</li>
+                            <li><i class="fas fa-check-circle"></i> Automatic session timeout</li>
+                        </ul>
+                    </div>
+
+                    <div class="login-link">
+                        <p>Already have Internet Banking? <a href="internet-banking-login.html">Login here</a></p>
+                    </div>
+                </div>
+
+                <!-- Success Section -->
+                <div id="success-section" class="success-section">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="success-title">Registration Successful!</h2>
+                    <p class="success-message">Your Internet Banking account has been successfully created. Please save your credentials safely.</p>
+                    
+                    <div class="credentials-display">
+                        <div class="credential-item">
+                            <span class="credential-label">User ID:</span>
+                            <span class="credential-value" id="displayUserId">-</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Registration Date:</span>
+                            <span class="credential-value" id="displayDate">-</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Account Status:</span>
+                            <span class="credential-value" style="color: #27ae60;">Active</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <a href="internet-banking-login.html" class="register-btn" style="display: inline-block; text-decoration: none; margin-right: 15px;">
+                            Login to Internet Banking
+                        </a>
+                        <a href="index.html" style="color: #667eea; text-decoration: none; font-weight: 600;">
+                            Return to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="internet-banking.js"></script>
+    <script src="account-creation.js"></script>
+
+    <script>
+        // Internet Banking Registration System
+        class InternetBankingRegistration {
+            constructor() {
+                this.accountData = null; // Store verified account data
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.setupPasswordToggles();
+                this.setupPasswordStrength();
+                this.setupFormValidation();
+            }
+
+            bindEvents() {
+                // Form submission
+                document.getElementById('registrationForm').addEventListener('submit', (e) => this.handleRegistration(e));
+
+                // User ID availability check
+                document.getElementById('userId').addEventListener('blur', () => this.checkUserIdAvailability());
+
+                // Password confirmation
+                document.getElementById('confirmPassword').addEventListener('input', () => this.checkPasswordMatch());
+
+                // Account verification
+                document.getElementById('accountNumber').addEventListener('blur', () => this.verifyAccount());
+
+                // Mobile number formatting
+                document.getElementById('mobileNumber').addEventListener('input', (e) => this.formatMobileNumber(e));
+            }
+
+            setupPasswordToggles() {
+                document.querySelectorAll('.password-toggle').forEach(toggle => {
+                    toggle.addEventListener('click', (e) => {
+                        const input = e.target.previousElementSibling;
+                        const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                        input.setAttribute('type', type);
+                        e.target.classList.toggle('fa-eye');
+                        e.target.classList.toggle('fa-eye-slash');
+                    });
+                });
+            }
+
+            setupPasswordStrength() {
+                const passwordInput = document.getElementById('loginPassword');
+                passwordInput.addEventListener('input', () => this.checkPasswordStrength());
+            }
+
+            checkPasswordStrength() {
+                const password = document.getElementById('loginPassword').value;
+                const strengthBar = document.getElementById('strengthBar');
+                const strengthText = document.getElementById('strengthText');
+                const strengthContainer = document.getElementById('passwordStrength');
+
+                if (password.length === 0) {
+                    strengthContainer.style.display = 'none';
+                    return;
+                }
+
+                strengthContainer.style.display = 'block';
+                let strength = 0;
+                let feedback = '';
+
+                // Length check
+                if (password.length >= 8) strength += 1;
+                
+                // Character variety checks
+                if (/[a-z]/.test(password)) strength += 1;
+                if (/[A-Z]/.test(password)) strength += 1;
+                if (/[0-9]/.test(password)) strength += 1;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+
+                switch(strength) {
+                    case 0:
+                    case 1:
+                        strengthBar.className = 'strength-fill strength-weak';
+                        strengthBar.style.width = '25%';
+                        feedback = 'Weak password';
+                        break;
+                    case 2:
+                        strengthBar.className = 'strength-fill strength-fair';
+                        strengthBar.style.width = '50%';
+                        feedback = 'Fair password';
+                        break;
+                    case 3:
+                        strengthBar.className = 'strength-fill strength-good';
+                        strengthBar.style.width = '75%';
+                        feedback = 'Good password';
+                        break;
+                    case 4:
+                    case 5:
+                        strengthBar.className = 'strength-fill strength-strong';
+                        strengthBar.style.width = '100%';
+                        feedback = 'Strong password';
+                        break;
+                }
+
+                strengthText.textContent = feedback;
+            }
+
+            checkPasswordMatch() {
+                const password = document.getElementById('loginPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const confirmField = document.getElementById('confirmPassword');
+                const errorElement = document.getElementById('confirmPasswordError');
+                const successElement = document.getElementById('confirmPasswordSuccess');
+
+                if (confirmPassword.length === 0) {
+                    confirmField.classList.remove('error', 'success');
+                    errorElement.style.display = 'none';
+                    successElement.style.display = 'none';
+                    return;
+                }
+
+                if (password === confirmPassword) {
+                    confirmField.classList.remove('error');
+                    confirmField.classList.add('success');
+                    errorElement.style.display = 'none';
+                    successElement.style.display = 'block';
+                    successElement.textContent = 'Passwords match';
+                } else {
+                    confirmField.classList.remove('success');
+                    confirmField.classList.add('error');
+                    successElement.style.display = 'none';
+                    errorElement.style.display = 'block';
+                    errorElement.textContent = 'Passwords do not match';
+                }
+            }
+
+            async checkUserIdAvailability() {
+                const userId = document.getElementById('userId').value;
+                const userIdField = document.getElementById('userId');
+                const errorElement = document.getElementById('userIdError');
+                const successElement = document.getElementById('userIdSuccess');
+
+                if (userId.length < 6) {
+                    return;
+                }
+
+                // Simulate API call to check availability
+                await this.simulateDelay(500);
+
+                // For demo purposes, some user IDs are "taken"
+                const takenUserIds = ['admin', 'test123', 'user123', 'infinity'];
+                const isAvailable = !takenUserIds.includes(userId.toLowerCase());
+
+                if (isAvailable) {
+                    userIdField.classList.remove('error');
+                    userIdField.classList.add('success');
+                    errorElement.style.display = 'none';
+                    successElement.style.display = 'block';
+                    successElement.textContent = 'User ID is available';
+                } else {
+                    userIdField.classList.remove('success');
+                    userIdField.classList.add('error');
+                    successElement.style.display = 'none';
+                    errorElement.style.display = 'block';
+                    errorElement.textContent = 'User ID is already taken';
+                }
+            }
+
+            async testDatabaseConnection() {
+                try {
+                    console.log('Testing database viewer connection...');
+                    const response = await fetch('http://localhost:3000/api/health');
+                    if (response.ok) {
+                        console.log('✅ Database viewer is running');
+                        return true;
+                    } else {
+                        console.log('❌ Database viewer responded with error:', response.status);
+                        return false;
+                    }
+                } catch (error) {
+                    console.log('❌ Database viewer connection failed:', error.message);
+                    return false;
+                }
+            }
+
+            async verifyAccount() {
+                const accountNumber = document.getElementById('accountNumber').value;
+                const accountField = document.getElementById('accountNumber');
+                const errorElement = document.getElementById('accountNumberError');
+                const successElement = document.getElementById('accountNumberSuccess');
+
+                if (accountNumber.length < 10) {
+                    return;
+                }
+
+                // Show loading state
+                successElement.style.display = 'none';
+                errorElement.style.display = 'none';
+                
+                await this.simulateDelay(1000);
+
+                // Enhanced validation for account number formats
+                const isINFIFormat = /^INFI\d{9}$/.test(accountNumber); // INFI + 9 digits = 13 chars
+                const isNumericFormat = /^\d{12,16}$/.test(accountNumber); // 12-16 pure digits
+                const isValidFormat = isINFIFormat || isNumericFormat;
+                
+                // Test database connection first
+                const dbConnected = await this.testDatabaseConnection();
+                if (!dbConnected) {
+                    // Show option to proceed without database verification
+                    const proceedAnyway = confirm('Database viewer is not available.\n\nWould you like to proceed with registration anyway?\n\nNote: This will skip account verification.');
+                    
+                    if (proceedAnyway) {
+                        // Set mock account data to allow registration
+                        this.accountData = {
+                            fullName: 'Verified Account Holder',
+                            mobile: document.getElementById('mobileNumber').value || '0000000000',
+                            email: document.getElementById('emailAddress').value || 'user@example.com'
+                        };
+                        
+                        accountField.classList.remove('error');
+                        accountField.classList.add('success');
+                        errorElement.style.display = 'none';
+                        successElement.style.display = 'block';
+                        successElement.textContent = 'Account verification bypassed - Registration will proceed';
+                        return;
+                    } else {
+                        accountField.classList.remove('success');
+                        accountField.classList.add('error');
+                        successElement.style.display = 'none';
+                        errorElement.style.display = 'block';
+                        errorElement.textContent = 'Database viewer required for account verification. Please start database viewer or contact support.';
+                        this.accountData = null;
+                        return;
+                    }
+                }
+                
+                if (isValidFormat) {
+                    try {
+                        // Verify account exists in database-viewer data
+                        console.log(`Checking account: ${accountNumber}`);
+                        const response = await fetch(`http://localhost:3000/api/search/${accountNumber}`);
+                        console.log('Database response:', response.status, response.statusText);
+                        
+                        if (response.ok) {
+                            const result = await response.json();
+                            console.log('Account found:', result);
+                            // Store account data for later validation
+                            this.accountData = result.data;
+                            
+                            accountField.classList.remove('error');
+                            accountField.classList.add('success');
+                            errorElement.style.display = 'none';
+                            successElement.style.display = 'block';
+                            successElement.textContent = `Account verified: ${result.data.fullName}`;
+                            
+                            // Auto-fill name and email if available
+                            if (result.data.fullName) {
+                                document.getElementById('fullName').value = result.data.fullName;
+                            }
+                            if (result.data.email) {
+                                document.getElementById('emailAddress').value = result.data.email;
+                            }
+                        } else if (response.status === 404) {
+                            // Account not found - offer option to proceed
+                            const responseText = await response.text();
+                            console.log('Account not found response:', responseText);
+                            
+                            const proceedWithoutVerification = confirm(
+                                `Account ${accountNumber} was not found in our database.\n\n` +
+                                'This could mean:\n' +
+                                '• The account number is incorrect\n' +
+                                '• The account is not eligible for internet banking\n' +
+                                '• Database is not fully synced\n\n' +
+                                'Would you like to proceed with registration anyway?'
+                            );
+                            
+                            if (proceedWithoutVerification) {
+                                // Allow manual entry mode
+                                this.accountData = {
+                                    fullName: 'Manual Entry',
+                                    mobile: '0000000000',
+                                    email: 'manual@entry.com'
+                                };
+                                
+                                accountField.classList.remove('error');
+                                accountField.classList.add('success');
+                                errorElement.style.display = 'none';
+                                successElement.style.display = 'block';
+                                successElement.textContent = 'Proceeding with manual verification - Please ensure all details are correct';
+                                
+                                // Enable all fields for manual entry
+                                document.getElementById('fullName').removeAttribute('readonly');
+                                document.getElementById('emailAddress').removeAttribute('readonly');
+                            } else {
+                                accountField.classList.remove('success');
+                                accountField.classList.add('error');
+                                successElement.style.display = 'none';
+                                errorElement.style.display = 'block';
+                                errorElement.textContent = 'Account not found. Please verify your account number or contact customer support.';
+                                this.accountData = null;
+                            }
+                        } else {
+                            // Other server errors
+                            console.error('Database error:', response.status, await response.text());
+                            accountField.classList.remove('success');
+                            accountField.classList.add('error');
+                            successElement.style.display = 'none';
+                            errorElement.style.display = 'block';
+                            errorElement.textContent = `Server error (${response.status}). Please try again later.`;
+                            this.accountData = null;
+                        }
+                    } catch (error) {
+                        console.error('Database verification error:', error);
+                        accountField.classList.remove('success');
+                        accountField.classList.add('error');
+                        successElement.style.display = 'none';
+                        errorElement.style.display = 'block';
+                        errorElement.textContent = 'Unable to verify account - Database connection issue. Please check if database viewer is running.';
+                        this.accountData = null;
+                    }
+                } else {
+                    accountField.classList.remove('success');
+                    accountField.classList.add('error');
+                    successElement.style.display = 'none';
+                    errorElement.style.display = 'block';
+                    
+                    if (accountNumber.startsWith('INFI')) {
+                        errorElement.textContent = 'INFI format should have exactly 9 digits after INFI (13 characters total)';
+                    } else {
+                        errorElement.textContent = 'Enter account number in INFI format (e.g., INFI123456789) or 12-16 digits';
+                    }
+                    this.accountData = null;
+                }
+            }
+
+            formatMobileNumber(e) {
+                let value = e.target.value.replace(/[^0-9]/g, '');
+                e.target.value = value.substring(0, 10);
+            }
+
+            setupFormValidation() {
+                const form = document.getElementById('registrationForm');
+                const inputs = form.querySelectorAll('input, select');
+                
+                inputs.forEach(input => {
+                    input.addEventListener('blur', () => this.validateField(input));
+                    input.addEventListener('input', () => this.clearFieldError(input));
+                });
+            }
+
+            validateField(field) {
+                const value = field.value.trim();
+                const fieldName = field.name;
+                let isValid = true;
+                let errorMessage = '';
+
+                if (field.hasAttribute('required') && !value) {
+                    isValid = false;
+                    errorMessage = 'This field is required';
+                } else if (value) {
+                    switch (fieldName) {
+                        case 'accountNumber':
+                            // Accept INFI followed by exactly 9 digits (13 total characters)
+                            // OR pure numeric 12-16 digits for backwards compatibility
+                            if (!/^(INFI\d{9}|\d{12,16})$/.test(value)) {
+                                isValid = false;
+                                errorMessage = 'Enter valid account number (INFI + 9 digits or 12-16 digit number)';
+                            }
+                            break;
+                        case 'mobileNumber':
+                            if (!/^[6-9]\d{9}$/.test(value)) {
+                                isValid = false;
+                                errorMessage = 'Invalid mobile number';
+                            }
+                            break;
+                        case 'fullName':
+                            if (value.length < 2) {
+                                isValid = false;
+                                errorMessage = 'Full name must be at least 2 characters';
+                            } else if (!/^[a-zA-Z\s.]+$/.test(value)) {
+                                isValid = false;
+                                errorMessage = 'Full name can only contain letters, spaces, and periods';
+                            }
+                            break;
+                        case 'emailAddress':
+                            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                                isValid = false;
+                                errorMessage = 'Invalid email address format';
+                            }
+                            break;
+                        case 'userId':
+                            if (!/^[a-zA-Z0-9]{6,20}$/.test(value)) {
+                                isValid = false;
+                                errorMessage = 'User ID must be 6-20 alphanumeric characters';
+                            }
+                            break;
+                        case 'loginPassword':
+                            if (value.length < 8) {
+                                isValid = false;
+                                errorMessage = 'Password must be at least 8 characters';
+                            } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(value)) {
+                                isValid = false;
+                                errorMessage = 'Password must contain uppercase, lowercase and number';
+                            }
+                            break;
+                        case 'transactionPassword':
+                            if (!/^\d{4,6}$/.test(value)) {
+                                isValid = false;
+                                errorMessage = 'Transaction password must be 4-6 digits';
+                            }
+                            break;
+                    }
+                }
+
+                const errorElement = document.getElementById(fieldName + 'Error');
+                if (errorElement) {
+                    if (!isValid) {
+                        field.classList.add('error');
+                        errorElement.textContent = errorMessage;
+                        errorElement.style.display = 'block';
+                    } else {
+                        field.classList.remove('error');
+                        errorElement.style.display = 'none';
+                    }
+                }
+
+                return isValid;
+            }
+
+            clearFieldError(field) {
+                field.classList.remove('error');
+                const errorElement = document.getElementById(field.name + 'Error');
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+            }
+
+            async handleRegistration(e) {
+                e.preventDefault();
+
+                // Validate all fields
+                const form = e.target;
+                const inputs = form.querySelectorAll('input, select');
+                let isValid = true;
+
+                inputs.forEach(input => {
+                    if (!this.validateField(input)) {
+                        isValid = false;
+                    }
+                });
+
+                // Check password match
+                const password = document.getElementById('loginPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                if (password !== confirmPassword) {
+                    isValid = false;
+                }
+
+                // Validate account and mobile number match with database
+                const accountNumber = document.getElementById('accountNumber').value;
+                const mobileNumber = document.getElementById('mobileNumber').value;
+                const fullName = document.getElementById('fullName').value;
+                const emailAddress = document.getElementById('emailAddress').value;
+                
+                console.log('Account verification check:');
+                console.log('- Account data available:', !!this.accountData);
+                console.log('- Account data content:', this.accountData);
+                
+                if (!this.accountData) {
+                    // Try to test database connection to give better error message
+                    const dbConnected = await this.testDatabaseConnection();
+                    if (!dbConnected) {
+                        this.showNotification('Database connection failed. Cannot proceed with registration. Please ensure the backend server is running.', 'error');
+                    } else {
+                        this.showNotification('Account verification required: Please enter a valid account number and click outside the field to verify.', 'warning');
+                    }
+                    isValid = false;
+                } else if (this.accountData.fullName === 'Manual Entry') {
+                    // Manual entry mode - more lenient validation
+                    console.log('Using manual entry mode - skipping strict validation');
+                } else {
+                    // Validate mobile number matches database (skip if manual entry)
+                    console.log('Mobile validation:', { database: this.accountData.mobile, input: mobileNumber });
+                    if (this.accountData.mobile && this.accountData.mobile !== '0000000000' && this.accountData.mobile !== mobileNumber) {
+                        this.showNotification('Mobile number does not match our records for this account', 'error');
+                        isValid = false;
+                    }
+                    
+                    // Validate full name matches database (skip if manual entry)
+                    console.log('Name validation:', { database: this.accountData.fullName, input: fullName });
+                    if (this.accountData.fullName && this.accountData.fullName !== 'Manual Entry' && this.accountData.fullName.toLowerCase() !== fullName.toLowerCase()) {
+                        this.showNotification('Full name does not match our records for this account', 'error');
+                        isValid = false;
+                    }
+                    
+                    // Validate email matches database (skip if manual entry)
+                    console.log('Email validation:', { database: this.accountData.email, input: emailAddress });
+                    if (this.accountData.email && this.accountData.email !== 'manual@entry.com' && this.accountData.email.toLowerCase() !== emailAddress.toLowerCase()) {
+                        this.showNotification('Email address does not match our records for this account', 'error');
+                        isValid = false;
+                    }
+                }
+
+                // Check terms agreement
+                if (!document.getElementById('agreeTerms').checked) {
+                    this.showNotification('Please agree to the terms and conditions', 'error');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    // Show comprehensive error information for debugging
+                    console.log('Validation failed. Detailed analysis:');
+                    console.log('- Account data available:', !!this.accountData);
+                    console.log('- Account data content:', this.accountData);
+                    console.log('- Password match:', password === confirmPassword);
+                    console.log('- Terms agreed:', document.getElementById('agreeTerms').checked);
+                    
+                    // Check specific validation issues
+                    const issues = [];
+                    
+                    if (!this.accountData) {
+                        issues.push('Account verification required');
+                    }
+                    if (password !== confirmPassword) {
+                        issues.push('Passwords do not match');
+                    }
+                    if (!document.getElementById('agreeTerms').checked) {
+                        issues.push('Terms and conditions must be accepted');
+                    }
+                    
+                    // Count and show specific validation errors
+                    const errorInputs = document.querySelectorAll('.form-input.error');
+                    if (errorInputs.length > 0) {
+                        errorInputs.forEach(input => {
+                            const fieldName = input.name || input.id;
+                            const errorElement = document.getElementById(fieldName + 'Error');
+                            if (errorElement && errorElement.textContent) {
+                                issues.push(`${fieldName}: ${errorElement.textContent}`);
+                            }
+                        });
+                        
+                        console.log('Fields with errors:', Array.from(errorInputs).map(input => input.name || input.id));
+                        const firstError = errorInputs[0];
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstError.focus();
+                    }
+                    
+                    // Show detailed error message
+                    const issuesText = issues.length > 0 ? '\n\nIssues found:\n- ' + issues.join('\n- ') : '';
+                    this.showNotification('Please correct the following issues before proceeding:' + issuesText, 'error');
+                    return;
+                }
+
+                this.showLoading(true);
+
+                try {
+                    // Collect form data
+                    const formData = {
+                        accountNumber: document.getElementById('accountNumber').value,
+                        fullName: document.getElementById('fullName').value,
+                        mobileNumber: document.getElementById('mobileNumber').value,
+                        emailAddress: document.getElementById('emailAddress').value,
+                        username: document.getElementById('userId').value,
+                        password: document.getElementById('loginPassword').value,
+                        smsAlerts: document.getElementById('smsAlerts').checked,
+                        emailAlerts: document.getElementById('emailAlerts').checked
+                    };
+
+                    console.log('Submitting registration data:', formData);
+
+                    // Submit to backend API
+                    const response = await fetch('http://localhost:3000/api/internet-banking/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        // Registration successful
+                        console.log('Registration successful:', result);
+                        
+                        // Store new user credentials for easy login
+                        const userId = document.getElementById('userId').value;
+                        const password = document.getElementById('loginPassword').value;
+                        
+                        // Store in localStorage for login page
+                        localStorage.setItem('newRegistrationUserId', userId);
+                        localStorage.setItem('newRegistrationPassword', password);
+                        localStorage.setItem('newRegistrationFullName', result.registrationDetails.fullName);
+                        localStorage.setItem('newRegistrationDate', new Date().toISOString());
+                        
+                        this.showSuccessPage(result.registrationDetails);
+                        this.showNotification('🎉 Internet Banking registration successful! You can now login.', 'success');
+                        
+                        // Note: Auto-redirect is handled by showSuccessPage
+                    } else {
+                        // Registration failed
+                        console.error('Registration failed:', result);
+                        this.showNotification(result.message || 'Registration failed. Please try again.', 'error');
+                    }
+
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    
+                    // Check if it's a network error or backend unavailable
+                    if (error.name === 'TypeError' || error.message.includes('fetch') || error.message.includes('network')) {
+                        // Backend is not available, but we can still allow demo registration
+                        const userId = document.getElementById('userId').value;
+                        const password = document.getElementById('loginPassword').value;
+                        const fullName = document.getElementById('fullName').value;
+                        
+                        console.log('Backend unavailable, proceeding with demo registration');
+                        
+                        // Store demo credentials for login
+                        localStorage.setItem('newRegistrationUserId', userId);
+                        localStorage.setItem('newRegistrationPassword', password);
+                        localStorage.setItem('newRegistrationFullName', fullName);
+                        localStorage.setItem('newRegistrationDate', new Date().toISOString());
+                        
+                        this.showSuccessPage({
+                            username: userId,
+                            fullName: fullName,
+                            registrationDate: new Date().toISOString()
+                        });
+                        
+                        this.showNotification('🎉 Registration successful! (Backend not available)', 'success');
+                        
+                        // Note: Auto-redirect is handled by showSuccessPage
+                    } else {
+                        this.showNotification('Registration failed. Please check your connection and try again.', 'error');
+                    }
+                } finally {
+                    this.showLoading(false);
+                }
+            }
+
+            showSuccessPage(registrationDetails = null) {
+                console.log('showSuccessPage called with:', registrationDetails);
+                const userId = document.getElementById('userId').value;
+                document.getElementById('registration-form').style.display = 'none';
+                document.getElementById('success-section').style.display = 'block';
+                
+                // Display registration details
+                document.getElementById('displayUserId').textContent = userId;
+                document.getElementById('displayDate').textContent = new Date().toLocaleDateString();
+                
+                // If we have registration details from backend, use them
+                if (registrationDetails) {
+                    document.getElementById('displayUserId').textContent = registrationDetails.username || userId;
+                    const regDate = new Date(registrationDetails.registrationDate || Date.now());
+                    document.getElementById('displayDate').textContent = regDate.toLocaleDateString();
+                }
+                
+                // Add countdown timer for redirect
+                let countdown = 4;
+                const countdownElement = document.createElement('div');
+                countdownElement.style.cssText = `
+                    background: #e8f5e8;
+                    border: 2px solid #27ae60;
+                    border-radius: 10px;
+                    padding: 15px;
+                    margin: 20px 0;
+                    text-align: center;
+                    font-weight: 600;
+                    color: #27ae60;
+                `;
+                
+                const updateCountdown = () => {
+                    countdownElement.innerHTML = `
+                        <i class="fas fa-clock"></i>
+                        Redirecting to login page in <strong>${countdown}</strong> seconds...
+                        <br><small>You will be automatically logged in with your new credentials</small>
+                        <br><button onclick="clearInterval(window.registrationTimer); this.parentElement.style.display='none';" 
+                               style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 5px; margin-top: 10px; cursor: pointer;">
+                               Cancel Auto-Redirect
+                           </button>
+                    `;
+                    countdown--;
+                    
+                    if (countdown < 0) {
+                        clearInterval(timer);
+                        // Perform the actual redirect
+                        const userId = document.getElementById('userId').value;
+                        window.location.href = `internet-banking-login.html?newuser=${encodeURIComponent(userId)}`;
+                    }
+                };
+                
+                updateCountdown();
+                const timer = setInterval(updateCountdown, 1000);
+                // Store timer globally so cancel button can access it
+                window.registrationTimer = timer;
+                
+                // Insert countdown before the buttons
+                const successSection = document.getElementById('success-section');
+                const buttonsDiv = successSection.querySelector('div[style*="margin-top: 30px"]');
+                successSection.insertBefore(countdownElement, buttonsDiv);
+                
+                // Scroll to success section
+                setTimeout(() => {
+                    document.getElementById('success-section').scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            }
+
+            showLoading(show) {
+                const btn = document.getElementById('registerBtn');
+                const btnText = btn.querySelector('.btn-text');
+                const btnLoader = btn.querySelector('.btn-loader');
+
+                if (show) {
+                    btnText.style.display = 'none';
+                    btnLoader.style.display = 'block';
+                    btn.disabled = true;
+                } else {
+                    btnText.style.display = 'inline';
+                    btnLoader.style.display = 'none';
+                    btn.disabled = false;
+                }
+            }
+
+            showNotification(message, type = 'info') {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `notification notification--${type}`;
+                notification.innerHTML = `
+                    <div class="notification__content">
+                        <i class="fas fa-${this.getNotificationIcon(type)}"></i>
+                        <span>${message}</span>
+                    </div>
+                    <button class="notification__close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+
+                // Add styles
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#48bb78' : type === 'error' ? '#f56565' : type === 'warning' ? '#ed8936' : '#4299e1'};
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                    z-index: 10000;
+                    transform: translateX(400px);
+                    transition: transform 0.3s ease;
+                    max-width: 400px;
+                    word-wrap: break-word;
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                `;
+
+                document.body.appendChild(notification);
+
+                // Show notification
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+
+                // Auto hide
+                setTimeout(() => {
+                    this.hideNotification(notification);
+                }, 5000);
+
+                // Close button
+                notification.querySelector('.notification__close').addEventListener('click', () => {
+                    this.hideNotification(notification);
+                });
+            }
+
+            hideNotification(notification) {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }
+
+            getNotificationIcon(type) {
+                const icons = {
+                    success: 'check-circle',
+                    error: 'exclamation-circle',
+                    warning: 'exclamation-triangle',
+                    info: 'info-circle'
+                };
+                return icons[type] || 'info-circle';
+            }
+
+            simulateDelay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        // Initialize registration system
+        document.addEventListener('DOMContentLoaded', () => {
+            new InternetBankingRegistration();
+        });
+    </script>
+</body>
+</html>

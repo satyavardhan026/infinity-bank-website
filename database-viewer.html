@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Viewer - Infinity Bank</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+        
+        .controls {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #059669;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #047857;
+            transform: translateY(-2px);
+        }
+        
+        .btn-info {
+            background: #0ea5e9;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #0284c7;
+            transform: translateY(-2px);
+        }
+        
+        .search-box {
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        .search-box input {
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            width: 300px;
+            margin-right: 0.5rem;
+        }
+        
+        .data-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+        }
+        
+        .error {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .applications-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .application-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            background: #f9fafb;
+        }
+        
+        .application-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .account-number {
+            font-family: 'Courier New', monospace;
+            background: #2563eb;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .account-type {
+            background: #059669;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            text-transform: capitalize;
+        }
+        
+        .application-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .detail-value {
+            color: #6b7280;
+        }
+        
+        .no-data {
+            text-align: center;
+            color: #6b7280;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-database"></i> Infinity Bank Database Viewer</h1>
+            <p>View and manage account applications</p>
+        </div>
+        
+        <div class="controls">
+            <div class="control-buttons">
+                <button class="btn btn-primary" onclick="loadAllApplications()">
+                    <i class="fas fa-list"></i> View All Applications
+                </button>
+                <button class="btn btn-success" onclick="loadStatistics()">
+                    <i class="fas fa-chart-bar"></i> View Statistics
+                </button>
+                <button class="btn btn-info" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+                <button class="btn btn-success" onclick="generateTestData()">
+                    <i class="fas fa-plus"></i> Generate Test Data
+                </button>
+                <button class="btn btn-info" onclick="testConnection()">
+                    <i class="fas fa-wifi"></i> Test Connection
+                </button>
+                <button class="btn btn-primary" onclick="clearDatabase()" style="background: #dc2626;">
+                    <i class="fas fa-trash"></i> Clear Database
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Enter Account Number to search..." />
+                <button class="btn btn-primary" onclick="searchAccount()">
+                    <i class="fas fa-search"></i> Search Accounts
+                </button>
+                <button class="btn btn-info" onclick="searchLoans()">
+                    <i class="fas fa-search"></i> Search Loans
+                </button>
+                <button class="btn btn-success" onclick="searchCards()">
+                    <i class="fas fa-search"></i> Search Cards
+                </button>
+            </div>
+        </div>
+        
+        <div class="data-container" id="dataContainer">
+            <div class="loading">
+                <i class="fas fa-database"></i>
+                <p>Click "View All Applications" to load data from the database.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000/api';
+        
+        async function makeAPICall(endpoint) {
+            try {
+                console.log(`Making API call to: ${API_BASE_URL}${endpoint}`);
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    mode: 'cors'
+                });
+                
+                console.log(`Response status: ${response.status}`);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error(`HTTP ${response.status}: ${errorText}`);
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('API Response:', data);
+                return data;
+            } catch (error) {
+                console.error('API call failed:', error);
+                
+                // Check if it's a network error
+                if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    throw new Error('Cannot connect to server. Make sure the backend server is running on http://localhost:3000');
+                }
+                
+                throw error;
+            }
+        }
+        
+        function showLoading() {
+            document.getElementById('dataContainer').innerHTML = `
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading data from database...</p>
+                </div>
+            `;
+        }
+        
+        function showError(message) {
+            document.getElementById('dataContainer').innerHTML = `
+                <div class="error">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Error:</strong> ${message}
+                    <p>Make sure the backend server is running on http://localhost:3000</p>
+                </div>
+            `;
+        }
+        
+        async function loadAllApplications() {
+            showLoading();
+            try {
+                console.log('🔄 Starting to load all applications...');
+                const result = await makeAPICall('/applications');
+                console.log('📄 API Response received:', result);
+                
+                if (result && result.data) {
+                    console.log('✅ Data found:', result.data.length, 'applications');
+                    console.log('📋 First application sample:', result.data[0]);
+                    displayApplications(result.data, result.count);
+                } else {
+                    console.warn('⚠️ No data property found in result:', result);
+                    displayApplications([], 0);
+                }
+            } catch (error) {
+                console.error('❌ Failed to load applications:', error);
+                showError('Failed to load applications. ' + error.message);
+            }
+        }
+        
+        async function loadStatistics() {
+            showLoading();
+            try {
+                const result = await makeAPICall('/stats');
+                displayStatistics(result.stats);
+            } catch (error) {
+                showError('Failed to load statistics. ' + error.message);
+            }
+        }
+        
+        async function searchAccount() {
+            const accountNumber = document.getElementById('searchInput').value.trim();
+            if (!accountNumber) {
+                alert('Please enter an account number');
+                return;
+            }
+            
+            showLoading();
+            try {
+                const result = await makeAPICall(`/search/${accountNumber}`);
+                displayApplications([result.data], 1, `Search results for: ${accountNumber}`);
+            } catch (error) {
+                if (error.message.includes('404')) {
+                    showError('Account not found');
+                } else {
+                    showError('Failed to search account. ' + error.message);
+                }
+            }
+        }
+        
+        async function searchLoans() {
+            const accountNumber = document.getElementById('searchInput').value.trim();
+            if (!accountNumber) {
+                alert('Please enter an account number');
+                return;
+            }
+            
+            showLoading();
+            try {
+                const result = await makeAPICall(`/loans/account/${accountNumber}`);
+                displayLoans(result.data, result.count, `Loans for Account: ${accountNumber}`);
+            } catch (error) {
+                if (error.message.includes('404')) {
+                    showError('No loans found for this account number');
+                } else {
+                    showError('Failed to search loans. ' + error.message);
+                }
+            }
+        }
+        
+        async function searchCards() {
+            const accountNumber = document.getElementById('searchInput').value.trim();
+            if (!accountNumber) {
+                alert('Please enter an account number');
+                return;
+            }
+            
+            showLoading();
+            try {
+                const result = await makeAPICall(`/cards/account/${accountNumber}`);
+                displayCards(result.data, result.count, `Cards for Account: ${accountNumber}`);
+            } catch (error) {
+                if (error.message.includes('404')) {
+                    showError('No cards found for this account number');
+                } else {
+                    showError('Failed to search cards. ' + error.message);
+                }
+            }
+        }
+        
+        function displayLoans(loans, count, title = null) {
+            if (!loans || loans.length === 0) {
+                document.getElementById('dataContainer').innerHTML = `
+                    <div class="no-data">
+                        <i class="fas fa-inbox"></i>
+                        <p>No loan applications found${title ? ' for this account' : ' in the database'}.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            console.log('📋 Displaying loans data:', loans);
+            
+            const loansHTML = loans.map(loan => {
+                const formatCurrency = (amount) => {
+                    if (!amount && amount !== 0) return 'Not specified';
+                    return `₹${amount.toLocaleString('en-IN')}`;
+                };
+                
+                const formatDate = (dateStr) => {
+                    if (!dateStr) return 'Not provided';
+                    try {
+                        const date = new Date(dateStr);
+                        return date.toLocaleDateString('en-IN', {
+                            year: 'numeric',
+                            month: 'long', 
+                            day: 'numeric'
+                        });
+                    } catch {
+                        return dateStr;
+                    }
+                };
+                
+                const applicationId = loan.applicationId || 'Not available';
+                const loanType = loan.loanType || 'Not specified';
+                const loanAmount = loan.loanAmount || 0;
+                const fullName = loan.fullName || 'Name not provided';
+                const mobile = loan.mobileNumber || 'Not provided';
+                const status = loan.status || 'Under Review';
+                const applicationDate = loan.createdAt || loan.applicationDate;
+                
+                return `
+                    <div class="application-card" style="border-left: 4px solid #2563eb;">
+                        <div class="application-header">
+                            <div>
+                                <strong style="font-size: 1.2rem; color: #1f2937;">🏦 ${fullName}</strong>
+                                <div style="color: #2563eb; font-weight: bold; margin: 5px 0;">${loanType.toUpperCase()} LOAN</div>
+                                <small style="color: #6b7280;">Application ID: ${applicationId}</small>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="background: #059669; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${status.toUpperCase()}</div>
+                                <div style="font-size: 1.1rem; font-weight: bold; color: #059669;">${formatCurrency(loanAmount)}</div>
+                            </div>
+                        </div>
+                        <div class="application-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Loan Amount:</span>
+                                <span class="detail-value" style="color: #059669; font-weight: bold;">${formatCurrency(loanAmount)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Mobile:</span>
+                                <span class="detail-value">${mobile}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Application Date:</span>
+                                <span class="detail-value">${formatDate(applicationDate)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('dataContainer').innerHTML = `
+                <h2>${title || 'Loan Applications'}</h2>
+                <p>Found ${count} loan application${count !== 1 ? 's' : ''}</p>
+                <div class="applications-grid">${loansHTML}</div>
+            `;
+        }
+        
+        function displayCards(cards, count, title = null) {
+            if (!cards || cards.length === 0) {
+                document.getElementById('dataContainer').innerHTML = `
+                    <div class="no-data">
+                        <i class="fas fa-inbox"></i>
+                        <p>No card applications found${title ? ' for this account' : ' in the database'}.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const cardsHTML = cards.map(card => {
+                const formatCurrency = (amount) => {
+                    if (!amount && amount !== 0) return 'Not specified';
+                    return `₹${amount.toLocaleString('en-IN')}`;
+                };
+                
+                const formatDate = (dateStr) => {
+                    if (!dateStr) return 'Not provided';
+                    try {
+                        const date = new Date(dateStr);
+                        return date.toLocaleDateString('en-IN');
+                    } catch {
+                        return dateStr;
+                    }
+                };
+                
+                const applicationId = card.applicationId || 'Not available';
+                const cardType = card.cardType || 'Not specified';
+                const cardNumber = card.cardNumber || 'Not generated';
+                const fullName = card.fullName || 'Name not provided';
+                const mobile = card.mobileNumber || 'Not provided';
+                const status = card.status || 'Under Review';
+                const applicationDate = card.createdAt || card.applicationDate;
+                const cardLimit = card.cardLimit || card.withdrawalLimit || 0;
+                
+                const cardTypeColor = cardType === 'credit' ? '#dc2626' : '#059669';
+                const cardIcon = cardType === 'credit' ? '💳' : '💴';
+                
+                return `
+                    <div class="application-card" style="border-left: 4px solid ${cardTypeColor};">
+                        <div class="application-header">
+                            <div>
+                                <strong style="font-size: 1.2rem; color: #1f2937;">${cardIcon} ${fullName}</strong>
+                                <div style="color: ${cardTypeColor}; font-weight: bold; margin: 5px 0;">${cardType.toUpperCase()} CARD</div>
+                                <small style="color: #6b7280;">Application ID: ${applicationId}</small>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="background: #059669; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${status.toUpperCase()}</div>
+                                <div style="font-size: 0.9rem; font-family: monospace;">${cardNumber}</div>
+                            </div>
+                        </div>
+                        <div class="application-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Card Number:</span>
+                                <span class="detail-value" style="font-family: monospace;">${cardNumber}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Limit:</span>
+                                <span class="detail-value" style="color: #059669; font-weight: bold;">${formatCurrency(cardLimit)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Mobile:</span>
+                                <span class="detail-value">${mobile}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('dataContainer').innerHTML = `
+                <h2>${title || 'Card Applications'}</h2>
+                <p>Found ${count} card application${count !== 1 ? 's' : ''}</p>
+                <div class="applications-grid">${cardsHTML}</div>
+            `;
+        }
+        
+        function displayApplications(applications, count, title = null) {
+            if (!applications || applications.length === 0) {
+                document.getElementById('dataContainer').innerHTML = `
+                    <div class="no-data">
+                        <i class="fas fa-inbox"></i>
+                        <p>No applications found in the database.</p>
+                        <button class="btn btn-primary" onclick="generateTestData()" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i> Generate Test Data
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!applications || applications.length === 0) {
+                document.getElementById('dataContainer').innerHTML = `
+                    <div class="no-data">
+                        <i class="fas fa-inbox"></i>
+                        <p>No applications found in the database.</p>
+                        <button class="btn btn-primary" onclick="generateTestData()" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i> Generate Test Data
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            console.log('📊 Displaying applications data:', applications);
+            
+            const applicationsHTML = applications.map(app => {
+                console.log('🔍 Processing application:', app);
+                
+                // Helper function to safely format dates
+                const formatDate = (dateStr) => {
+                    if (!dateStr) return 'Not provided';
+                    try {
+                        const date = new Date(dateStr);
+                        return date.toLocaleDateString('en-IN', {
+                            year: 'numeric',
+                            month: 'long', 
+                            day: 'numeric'
+                        });
+                    } catch {
+                        return dateStr;
+                    }
+                };
+                
+                // Helper function to format state names
+                const formatState = (state) => {
+                    if (!state) return 'Not provided';
+                    
+                    const stateMap = {
+                        'andhra-pradesh': 'Andhra Pradesh',
+                        'assam': 'Assam',
+                        'bihar': 'Bihar',
+                        'gujarat': 'Gujarat',
+                        'haryana': 'Haryana',
+                        'karnataka': 'Karnataka',
+                        'kerala': 'Kerala',
+                        'madhya-pradesh': 'Madhya Pradesh',
+                        'maharashtra': 'Maharashtra',
+                        'rajasthan': 'Rajasthan',
+                        'tamil-nadu': 'Tamil Nadu',
+                        'telangana': 'Telangana',
+                        'uttar-pradesh': 'Uttar Pradesh',
+                        'west-bengal': 'West Bengal',
+                        'delhi': 'Delhi',
+                        'punjab': 'Punjab',
+                        'odisha': 'Odisha'
+                    };
+                    
+                    // First check if it's already a formatted state name
+                    if (Object.values(stateMap).includes(state)) {
+                        return state;
+                    }
+                    
+                    return stateMap[state.toLowerCase()] || state;
+                };
+                
+                // Helper function to format gender
+                const formatGender = (gender) => {
+                    if (!gender) return 'Not specified';
+                    return gender.charAt(0).toUpperCase() + gender.slice(1).toLowerCase();
+                };
+                
+                // Helper function to format account type
+                const formatAccountType = (type) => {
+                    if (!type) return 'Not specified';
+                    
+                    const typeMap = {
+                        'savings': 'Savings Account',
+                        'current': 'Current Account', 
+                        'student': 'Student Account',
+                        'business': 'Business Account'
+                    };
+                    return typeMap[type.toLowerCase()] || type;
+                };
+                
+                // Helper function to format address proof
+                const formatAddressProof = (proof) => {
+                    if (!proof) return 'Not specified';
+                    
+                    const proofMap = {
+                        'aadhar': 'Aadhar Card',
+                        'aadhaar': 'Aadhar Card',
+                        'utility-bill': 'Utility Bill',
+                        'rent-agreement': 'Rent Agreement',
+                        'bank-statement': 'Bank Statement',
+                        'passport': 'Passport',
+                        'voter-id': 'Voter ID',
+                        'driving-license': 'Driving License',
+                        'pan': 'PAN Card'
+                    };
+                    return proofMap[proof.toLowerCase()] || proof;
+                };
+                
+                // Extract data with proper fallbacks
+                const fullName = app.fullName || `${app.firstName || ''} ${app.lastName || ''}`.trim() || 'Name not provided';
+                const city = app.address?.city || app.city || 'Not provided';
+                const state = app.address?.state || app.state || 'Not provided';
+                const mobile = app.mobile || 'Not provided';
+                const email = app.email || 'Not provided';
+                const dateOfBirth = app.dateOfBirth || 'Not provided';
+                const gender = app.gender || 'Not specified';
+                const accountType = app.accountType || 'Not specified';
+                const addressProof = app.addressProof || 'Not specified';
+                const balance = app.balance || 1000;
+                const accountNumber = app.accountNumber || 'Not generated';
+                const applicationId = app.applicationId || 'Not available';
+                const ifscCode = app.ifscCode || 'INFI0001234';
+                const branchCode = app.branchCode || '001234';
+                const status = app.status || 'Active';
+                const applicationDate = app.createdAt || app.applicationDate || app.accountOpenDate;
+                
+                console.log(`📝 Data extracted for ${fullName}:`, {
+                    fullName, city, state, mobile, email, dateOfBirth, 
+                    gender, accountType, addressProof, accountNumber
+                });
+                
+                return `
+                    <div class="application-card">
+                        <div class="application-header">
+                            <div>
+                                <strong style="font-size: 1.2rem; color: #1f2937;">${fullName}</strong>
+                                <div class="account-number">${accountNumber}</div>
+                                <small style="color: #6b7280;">Application ID: ${applicationId}</small>
+                            </div>
+                            <div class="account-type">${formatAccountType(accountType)}</div>
+                        </div>
+                        
+                        <div class="application-details">
+                            <div>
+                                <h4 style="color: #2563eb; margin-bottom: 0.75rem; font-size: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.25rem;">👤 Personal Information</h4>
+                                <div class="detail-item">
+                                    <span class="detail-label">Full Name:</span>
+                                    <span class="detail-value" style="font-weight: 600;">${fullName}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Date of Birth:</span>
+                                    <span class="detail-value">${formatDate(dateOfBirth)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Gender:</span>
+                                    <span class="detail-value">${formatGender(gender)}</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="color: #2563eb; margin-bottom: 0.75rem; font-size: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.25rem;">📞 Contact Information</h4>
+                                <div class="detail-item">
+                                    <span class="detail-label">Mobile Number:</span>
+                                    <span class="detail-value" style="font-family: monospace; font-weight: 600;">${mobile}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Email Address:</span>
+                                    <span class="detail-value" style="color: #2563eb;">${email}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">City:</span>
+                                    <span class="detail-value">${city}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">State:</span>
+                                    <span class="detail-value">${formatState(state)}</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="color: #2563eb; margin-bottom: 0.75rem; font-size: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.25rem;">🏦 Account Information</h4>
+                                <div class="detail-item">
+                                    <span class="detail-label">Account Type:</span>
+                                    <span class="detail-value" style="font-weight: 600; color: #059669;">${formatAccountType(accountType)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">IFSC Code:</span>
+                                    <span class="detail-value" style="font-family: monospace; background: #f3f4f6; padding: 2px 6px; border-radius: 4px;">${ifscCode}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Branch Code:</span>
+                                    <span class="detail-value" style="font-family: monospace;">${branchCode}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Current Balance:</span>
+                                    <span class="detail-value" style="color: #059669; font-weight: bold; font-size: 1.1rem;">₹${balance.toLocaleString('en-IN')}</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="color: #2563eb; margin-bottom: 0.75rem; font-size: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.25rem;">📄 Application Details</h4>
+                                <div class="detail-item">
+                                    <span class="detail-label">Address Proof Type:</span>
+                                    <span class="detail-value">${formatAddressProof(addressProof)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Application Date:</span>
+                                    <span class="detail-value">${formatDate(applicationDate)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Account Status:</span>
+                                    <span class="detail-value" style="color: #059669; font-weight: bold; background: #d1fae5; padding: 2px 8px; border-radius: 12px;">✓ ${status}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Documents Submitted:</span>
+                                    <span class="detail-value" style="color: #059669;">✓ Address Proof &nbsp; ✓ Photograph &nbsp; ✓ Signature</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('dataContainer').innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding: 1rem; background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-radius: 12px;">
+                    <div>
+                        <h2 style="margin: 0; color: #1f2937;">${title || 'All Applications'}</h2>
+                        <p style="margin: 0.5rem 0 0 0; color: #6b7280;">Found ${count} application${count !== 1 ? 's' : ''} in database</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadAllApplications()">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+                <div class="applications-grid">
+                    ${applicationsHTML}
+                </div>
+            `;
+        }
+        
+        function displayStatistics(stats) {
+            document.getElementById('dataContainer').innerHTML = `
+                <h2><i class="fas fa-chart-bar"></i> Database Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>${stats.totalApplications}</h3>
+                        <p>Total Applications</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${stats.accountTypes.savings}</h3>
+                        <p>Savings Accounts</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${stats.accountTypes.current}</h3>
+                        <p>Current Accounts</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${stats.accountTypes.student}</h3>
+                        <p>Student Accounts</p>
+                    </div>
+                </div>
+                
+                <h3>Recent Applications</h3>
+                <div class="applications-grid">
+                    ${stats.recentApplications.map(app => `
+                        <div class="application-card">
+                            <div class="application-header">
+                                <div>
+                                    <strong>${app.fullName}</strong>
+                                    <div class="account-number">${app.accountNumber}</div>
+                                </div>
+                                <div class="account-type">${app.accountType}</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Created:</span>
+                                <span class="detail-value">${new Date(app.createdAt).toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        function refreshData() {
+            loadAllApplications();
+        }
+        
+        // Test connection function
+        async function testConnection() {
+            showLoading();
+            try {
+                console.log('Testing connection to server...');
+                const response = await fetch(`${API_BASE_URL}/stats`);
+                if (response.ok) {
+                    document.getElementById('dataContainer').innerHTML = `
+                        <div style="text-align: center; padding: 2rem; background: #d1fae5; color: #047857; border-radius: 8px;">
+                            <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <h3>✅ Connection Successful!</h3>
+                            <p>Server is running and responsive on http://localhost:3000</p>
+                            <p>Status: ${response.status} ${response.statusText}</p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(`Server responded with status: ${response.status}`);
+                }
+            } catch (error) {
+                document.getElementById('dataContainer').innerHTML = `
+                    <div style="text-align: center; padding: 2rem; background: #fee2e2; color: #dc2626; border-radius: 8px;">
+                        <i class="fas fa-times-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3>❌ Connection Failed!</h3>
+                        <p>Cannot connect to server: ${error.message}</p>
+                        <p><strong>Troubleshooting:</strong></p>
+                        <ul style="text-align: left; display: inline-block;">
+                            <li>Make sure the backend server is running</li>
+                            <li>Check if http://localhost:3000 is accessible</li>
+                            <li>Verify MongoDB is connected</li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+        
+        // Generate test data function
+        async function generateTestData() {
+            if (!confirm('This will create sample account data in your database. Continue?')) {
+                return;
+            }
+            
+            showLoading();
+            
+            const testAccounts = [
+                {
+                    accountType: 'savings',
+                    firstName: 'John',
+                    lastName: 'Doe',
+                    dateOfBirth: '1990-01-15',
+                    gender: 'male',
+                    mobile: '9876543210',
+                    email: 'john.doe@email.com',
+                    city: 'Mumbai',
+                    state: 'maharashtra',
+                    addressProof: 'aadhar'
+                },
+                {
+                    accountType: 'current',
+                    firstName: 'Jane',
+                    lastName: 'Smith',
+                    dateOfBirth: '1985-05-20',
+                    gender: 'female',
+                    mobile: '9876543211',
+                    email: 'jane.smith@email.com',
+                    city: 'Delhi',
+                    state: 'delhi',
+                    addressProof: 'utility-bill'
+                },
+                {
+                    accountType: 'student',
+                    firstName: 'Mike',
+                    lastName: 'Johnson',
+                    dateOfBirth: '2000-12-10',
+                    gender: 'male',
+                    mobile: '9876543212',
+                    email: 'mike.johnson@email.com',
+                    city: 'Bangalore',
+                    state: 'karnataka',
+                    addressProof: 'aadhar'
+                }
+            ];
+            
+            try {
+                let successCount = 0;
+                for (const account of testAccounts) {
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/apply`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(account)
+                        });
+                        
+                        if (response.ok) {
+                            successCount++;
+                        } else {
+                            console.error(`Failed to create account for ${account.firstName}:`, await response.text());
+                        }
+                    } catch (error) {
+                        console.error(`Error creating account for ${account.firstName}:`, error);
+                    }
+                }
+                
+                document.getElementById('dataContainer').innerHTML = `
+                    <div style="text-align: center; padding: 2rem; background: #d1fae5; color: #047857; border-radius: 8px;">
+                        <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3>✅ Test Data Generated!</h3>
+                        <p>Successfully created ${successCount} out of ${testAccounts.length} test accounts.</p>
+                        <button class="btn btn-primary" onclick="loadAllApplications()" style="margin-top: 1rem;">
+                            View Generated Accounts
+                        </button>
+                    </div>
+                `;
+                
+            } catch (error) {
+                showError('Failed to generate test data: ' + error.message);
+            }
+        }
+        
+        // Clear database function
+        async function clearDatabase() {
+            if (!confirm('⚠️ This will permanently delete ALL applications from the database. Are you sure?')) {
+                return;
+            }
+            
+            if (!confirm('⚠️ FINAL WARNING: This cannot be undone! Continue?')) {
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/applications/clear`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('dataContainer').innerHTML = `
+                        <div style="text-align: center; padding: 2rem; background: #d1fae5; color: #047857; border-radius: 8px;">
+                            <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <h3>✅ Database Cleared Successfully!</h3>
+                            <p>${result.message}</p>
+                            <button class="btn btn-primary" onclick="generateTestData()" style="margin-top: 1rem;">
+                                Generate Fresh Test Data
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(result.message || 'Failed to clear database');
+                }
+            } catch (error) {
+                showError('Failed to clear database: ' + error.message);
+            }
+        }
+        
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchAccount();
+            }
+        });
+    </script>
+</body>
+</html>

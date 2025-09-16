@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Bank Account - Infinity Bank of India</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Account Creation Page Styles */
+.account-types {
+    padding: 4rem 0;
+    background: var(--bg-secondary);
+}
+
+.account-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.account-type-card {
+    background: var(--bg-primary);
+    padding: 2.5rem;
+    border-radius: var(--border-radius-xl);
+    text-align: center;
+    transition: var(--transition-normal);
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.account-type-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 6px;
+    background: var(--gradient-primary);
+    transition: var(--transition-normal);
+}
+
+.account-type-card:hover,
+.account-type-card.selected {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-color);
+}
+
+.account-type-card:hover::before,
+.account-type-card.selected::before {
+    left: 0;
+}
+
+.account-type-card.selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: var(--text-white);
+}
+
+.account-type-card.selected .account-features .feature {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.account-type-card.selected .account-features .feature i {
+    color: var(--text-white);
+}
+
+.account-type-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: var(--transition-normal);
+}
+
+.account-type-card:hover .account-type-icon {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.account-type-card.selected .account-type-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.account-type-icon i {
+    font-size: 2rem;
+    color: var(--text-white);
+}
+
+.account-features {
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    transition: var(--transition-fast);
+}
+
+.feature i {
+    color: var(--secondary-color);
+    margin-right: 0.75rem;
+    font-size: 1rem;
+}
+/* Form Progress Indicator */
+.form-progress {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.form-progress::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 25%;
+    right: 25%;
+    height: 2px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--text-secondary);
+    transition: var(--transition-normal);
+    margin-bottom: 0.5rem;
+}
+
+.step-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: var(--transition-normal);
+}
+
+.progress-step.active .step-number {
+    background: var(--gradient-primary);
+    color: var(--text-white);
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.progress-step.active .step-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.progress-step.completed .step-number {
+    background: var(--gradient-secondary);
+    color: var(--text-white);
+    border-color: var(--secondary-color);
+}
+
+.progress-step.completed .step-number::before {
+    content: '✓';
+    font-size: 1.2rem;
+}
+
+.progress-step.completed .step-label {
+    color: var(--secondary-color);
+}
+
+/* Multi-Step Form */
+.application-form {
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-xl);
+    padding: 3rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+.form-step {
+    display: none;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-section h3 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.form-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 2rem;
+}
+
+.form-navigation .btn {
+    min-width: 120px;
+}
+
+/* Document Upload */
+.document-upload-section {
+    display: grid;
+    gap: 2rem;
+}
+
+.document-type {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.document-type h4 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+}
+
+/* Enhanced Success Message Styling */
+.application-success {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--bg-gradient-light);
+    border-radius: 24px;
+    box-shadow: var(--shadow-xl);
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--border-blue);
+}
+
+.application-success::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--gradient-primary);
+}
+
+.application-success::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.success-icon {
+    width: 120px;
+    height: 120px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    position: relative;
+    animation: successBounce 0.6s ease-out;
+    box-shadow: 0 15px 40px rgba(59, 130, 246, 0.3);
+}
+
+.success-icon::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: var(--gradient-accent);
+    border-radius: 50%;
+    opacity: 0.2;
+    animation: successPulse 2s ease-in-out infinite;
+}
+
+.success-icon i {
+    font-size: 3rem;
+    color: white;
+    z-index: 2;
+    position: relative;
+    animation: successCheck 0.8s ease-out 0.3s both;
+}
+
+@keyframes successBounce {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(-90deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes successPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.2;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.3;
+    }
+}
+
+@keyframes successCheck {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.application-success h2 {
+    color: var(--text-blue);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    animation: slideInUp 0.6s ease-out 0.2s both;
+}
+
+.application-success p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: slideInUp 0.6s ease-out 0.4s both;
+}
+
+.application-details {
+    background: var(--bg-primary);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 500px;
+    border: 1px solid var(--border-blue);
+    box-shadow: var(--shadow-md);
+    animation: slideInUp 0.6s ease-out 0.6s both;
+}
+
+.application-details p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.application-details p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.application-details strong {
+    color: var(--text-blue);
+    font-weight: 600;
+}
+
+.success-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    animation: slideInUp 0.6s ease-out 0.8s both;
+}
+
+.success-actions .btn {
+    min-width: 150px;
+    padding: 14px 28px;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.success-actions .btn-primary {
+    background: var(--gradient-primary);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+.success-actions .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+}
+
+.success-actions .btn-outline {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+.success-actions .btn-outline:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+@keyframes slideInUp {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Loading button state */
+.btn.loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+
+.btn.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Enhanced notification styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-xl);
+    z-index: 9999;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border-left: 4px solid #047857;
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border-left: 4px solid #b91c1c;
+}
+
+.notification.info {
+    background: var(--gradient-primary);
+    color: white;
+    border-left: 4px solid var(--primary-dark);
+}
+
+.notification i {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+@keyframes slideInRight {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive adjustments for success message */
+@media (max-width: 768px) {
+    .application-success {
+        padding: 3rem 1rem;
+        margin: 1rem;
+    }
+    
+    .success-icon {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .success-icon i {
+        font-size: 2.5rem;
+    }
+    
+    .application-success h2 {
+        font-size: 1.5rem;
+    }
+    
+    .success-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .success-actions .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .application-details {
+        padding: 1.5rem;
+        margin: 1.5rem auto;
+    }
+    
+    .notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}
+
+/* Bank Account Book Styling */
+.bank-account-book {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: var(--bg-primary);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 3px solid var(--primary-color);
+}
+
+.book-page {
+    min-height: 80vh;
+    padding: 3rem;
+    position: relative;
+}
+
+/* First Page - Bank Welcome */
+.page-1 {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.bank-header {
+    margin-bottom: 3rem;
+}
+
+.bank-logo {
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.bank-logo i {
+    font-size: 3rem;
+    color: white;
+}
+
+.bank-name {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+.bank-tagline {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.bank-motto {
+    font-size: 1rem;
+    opacity: 0.8;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+.welcome-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 2rem;
+}
+
+.congratulations {
+    margin-bottom: 2rem;
+}
+
+.congratulations i {
+    font-size: 2rem;
+    color: #fbbf24;
+    margin-bottom: 1rem;
+}
+
+.congratulations h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.bank-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+}
+
+.info-item i {
+    width: 20px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.page-turn {
+    margin-top: 2rem;
+}
+
+/* Second Page - Account Details */
+.page-2 {
+    background: var(--bg-gradient-light);
+    color: var(--text-primary);
+}
+
+.account-book-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 1rem;
+}
+
+.account-book-header h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.account-status {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.status-active {
+    color: #059669;
+    background: #d1fae5;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.account-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.detail-section {
+    background: var(--bg-primary);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 2px solid var(--border-blue);
+    box-shadow: var(--shadow-md);
+}
+
+.detail-section h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-blue);
+    padding-bottom: 0.5rem;
+}
+
+.detail-section h3 i {
+    margin-right: 0.5rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row.highlight {
+    background: var(--bg-blue-light);
+    margin: 0 -1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--primary-light);
+}
+
+.detail-row .label {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.detail-row .value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.account-number, .ifsc-code {
+    font-family: 'Courier New', monospace;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.balance {
+    color: #059669;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.service-item {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.service-item::before {
+    content: '✓';
+    color: #059669;
+    font-weight: bold;
+    width: 20px;
+}
+
+.account-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.account-actions .btn {
+    min-width: 180px;
+    padding: 12px 24px;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.important-note {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid #fbbf24;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.important-note i {
+    color: #f59e0b;
+    margin-right: 0.5rem;
+}
+
+/* Animations */
+@keyframes slideInRight {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Dark mode adjustments for account book */
+body.dark-mode .bank-account-book {
+    background: var(--bg-secondary);
+    border-color: var(--primary-light);
+}
+
+body.dark-mode .page-2 {
+    background: var(--bg-primary);
+}
+
+body.dark-mode .detail-section {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .detail-row.highlight {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+body.dark-mode .important-note {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: #fbbf24;
+}
+
+/* Responsive design for account book */
+@media (max-width: 768px) {
+    .bank-account-book {
+        margin: 1rem;
+        border-radius: 16px;
+    }
+    
+    .book-page {
+        padding: 2rem 1.5rem;
+        min-height: 70vh;
+    }
+    
+    .bank-name {
+        font-size: 2rem;
+    }
+    
+    .bank-logo {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .bank-logo i {
+        font-size: 2rem;
+    }
+    
+    .account-details-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .detail-section {
+        padding: 1.5rem;
+    }
+    
+    .account-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .account-actions .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>Infinity Bank of India</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="services.html" class="nav-link">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                            <i class="fas fa-sun" id="lightIcon"></i>
+                            <i class="fas fa-moon" id="darkIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Open Your Bank Account</h1>
+            <p>Start your banking journey with us in just a few simple steps</p>
+        </div>
+    </section>
+
+    <!-- Account Types -->
+    <section class="account-types">
+        <div class="container">
+            <h2 class="section-title">Choose Your Account Type</h2>
+            <div class="account-type-grid">
+                <div class="account-type-card" data-account-type="savings">
+                    <div class="account-type-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3>Savings Account</h3>
+                    <p>Perfect for individuals looking to save and earn interest on their deposits</p>
+                    <div class="account-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>No minimum balance</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>4% interest per annum</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Free debit card</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Mobile & Internet banking</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary select-account-btn">Select This Account</button>
+                </div>
+
+                <div class="account-type-card" data-account-type="current">
+                    <div class="account-type-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Current Account</h3>
+                    <p>Ideal for businesses and professionals with high transaction volumes</p>
+                    <div class="account-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Unlimited transactions</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Overdraft facility</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Business banking services</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dedicated relationship manager</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary select-account-btn">Select This Account</button>
+                </div>
+
+                <div class="account-type-card" data-account-type="student">
+                    <div class="account-type-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Student Account</h3>
+                    <p>Special account for students with exclusive benefits and no charges</p>
+                    <div class="account-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Zero balance account</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>No maintenance charges</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Student discounts</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Educational loan benefits</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary select-account-btn">Select This Account</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="account-application" id="applicationForm" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Account Application Form</h2><br><br>
+
+            <form class="application-form" id="accountApplicationForm">
+                <input type="hidden" id="selectedAccountType" name="accountType">
+
+                <!-- Step 1: Personal Details -->
+                <div class="form-step active" data-step="1">
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth *</label>
+                                <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-primary next-step">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Contact Information -->
+                <div class="form-step" data-step="2"><br><br>
+                    <div class="form-section">
+                        <h3>Contact Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mobile">Mobile Number *</label>
+                                <input type="text" id="mobile" name="mobile" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State *</label>
+                                <select id="state" name="state" required>
+                                    <option value="">Select State</option>
+                                    <option value="andhra-pradesh">Andhra Pradesh</option>
+                                    <option value="assam">Assam</option>
+                                    <option value="bihar">Bihar</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="haryana">Haryana</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="kerala">Kerala</option>
+                                    <option value="madhya-pradesh">Madhya Pradesh</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                    <option value="tamil-nadu">Tamil Nadu</option>
+                                    <option value="telangana">Telangana</option>
+                                    <option value="uttar-pradesh">Uttar Pradesh</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline prev-step">Previous</button>
+                        <button type="button" class="btn btn-primary next-step">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Documents -->
+                <div class="form-step" data-step="3"><br><br>
+                    <div class="form-section">
+                        <h3>Document Upload</h3>
+                        <div class="document-upload-section">
+                            <div class="document-type">
+                                <h4>Address Proof *</h4>
+                                <div class="document-options">
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="aadhar" required>
+                                        <span>Aadhar Card</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="utility-bill" required>
+                                        <span>Utility Bill</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="rent-agreement" required>
+                                        <span>Rent Agreement</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="bank-statement" required>
+                                        <span>Bank Statement</span>
+                                    </label>
+                                </div>
+                                <div class="file-upload">
+                                    <input type="file" id="addressFile" name="addressFile" accept="image/*,application/pdf" required>
+                                    <label for="addressFile" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Upload Address Proof</span>
+                                    </label>
+                                </div>
+                            </div><br>
+
+                            <div class="document-type">
+                                <h4>Photograph *</h4>
+                                <div class="file-upload">
+                                    <input type="file" id="photoFile" name="photoFile" accept="image/*" required>
+                                    <label for="photoFile" class="file-upload-label">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Upload Photograph</span>
+                                    </label>
+                                </div>
+                            </div><br>
+
+                            <div class="document-type">
+                                <h4>Signature *</h4>
+                                <div class="file-upload">
+                                    <input type="file" id="signatureFile" name="signatureFile" accept="image/*" required>
+                                    <label for="signatureFile" class="file-upload-label">
+                                        <i class="fas fa-signature"></i>
+                                        <span>Upload Signature</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline prev-step">Previous</button>
+                        <button type="button" class="btn btn-primary next-step">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review -->
+                <div class="form-step" data-step="4"><br><br>
+                    <div class="form-section">
+                        <h3>Review Your Application</h3>
+                        <div id="applicationReview" class="application-review">
+                            <!-- Review content will be populated by JavaScript -->
+                        </div>
+                        
+
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline prev-step">Previous</button>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Requirements -->
+    <section class="requirements">
+        <div class="container">
+            <h2 class="section-title">What You Need</h2>
+            <div class="requirements-grid">
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3>Identity Proof</h3>
+                    <p>Aadhar Card, Passport, Voter ID, or Driving License</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Address Proof</h3>
+                    <p>Utility Bill, Rent Agreement, or Bank Statement</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Recent Photograph</h3>
+                    <p>Passport size photograph (not older than 6 months)</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-signature"></i>
+                    </div>
+                    <h3>Signature</h3>
+                    <p>Clear image of your signature on white paper</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Why Choose Infinity Bank?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Banking</h3>
+                    <p>Advanced security measures to protect your money and personal information</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Digital Banking</h3>
+                    <p>Award-winning mobile app and internet banking for 24/7 access</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Customer Support</h3>
+                    <p>Dedicated customer support team available round the clock</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Wide Network</h3>
+                    <p>1000+ branches and 10,000+ ATMs across India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-university"></i>
+                        <span>Infinity Bank of India</span>
+                    </div>
+                    <p>Your trusted banking partner since 1999. We provide comprehensive financial solutions to help you achieve your dreams.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="account-creation.html">Account Opening</a></li>
+                        <li><a href="loan-application.html">Loans</a></li>
+                        <li><a href="credit-card-application.html">Credit Cards</a></li>
+                        <li><a href="debit-card-application.html">Debit Cards</a></li>
+                        <li><a href="internet-banking-login.html">Internet Banking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-INFINITY</li>
+                        <li><i class="fas fa-envelope"></i> info@infinitybank.in</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Infinity Bank of India. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="database/ac-Frontend Logic.js"></script>
+    <script src="database/ac-Backend Server.js"></script>
+    <script src="account-creation.js"></script>
+    <script>
+        // Theme Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const lightIcon = document.getElementById('lightIcon');
+            const darkIcon = document.getElementById('darkIcon');
+            const body = document.body;
+            
+            // Check for saved theme preference or default to light mode
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                body.classList.toggle('dark-mode', savedTheme === 'dark');
+            }
+            
+            // Theme toggle click handler
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    body.classList.toggle('dark-mode');
+                    
+                    // Save theme preference
+                    const isDarkMode = body.classList.contains('dark-mode');
+                    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+                    
+                    // Add click animation
+                    themeToggle.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        themeToggle.style.transform = 'scale(1)';
+                    }, 150);
+                    
+                    // Show notification
+                    const announcement = isDarkMode ? 'Dark mode enabled' : 'Light mode enabled';
+                    showNotification(announcement, 'info', 2000);
+                });
+                
+                // Keyboard support for accessibility
+                themeToggle.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        themeToggle.click();
+                    }
+                });
+            }
+            
+            // Smooth theme transition
+            body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
+            
+            // Initialize notification system
+            initializeNotificationSystem();
+        });
+        
+        // Enhanced Notification System
+        function initializeNotificationSystem() {
+            // Create notification container if it doesn't exist
+            if (!document.getElementById('notificationContainer')) {
+                const container = document.createElement('div');
+                container.id = 'notificationContainer';
+                container.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 10000;
+                    pointer-events: none;
+                `;
+                document.body.appendChild(container);
+            }
+        }
+        
+        // Enhanced notification function
+        window.showNotification = function(message, type = 'info', duration = 5000) {
+            const container = document.getElementById('notificationContainer');
+            if (!container) {
+                console.error('Notification container not found');
+                return;
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.pointerEvents = 'auto';
+            
+            const iconMap = {
+                'success': 'fas fa-check-circle',
+                'error': 'fas fa-exclamation-circle',
+                'info': 'fas fa-info-circle',
+                'warning': 'fas fa-exclamation-triangle'
+            };
+            
+            notification.innerHTML = `
+                <i class="${iconMap[type] || iconMap.info}"></i>
+                <span>${message}</span>
+                <button class="notification-close" onclick="this.parentElement.remove()" style="
+                    background: none;
+                    border: none;
+                    color: inherit;
+                    margin-left: auto;
+                    cursor: pointer;
+                    opacity: 0.7;
+                    padding: 0;
+                    font-size: 1.2rem;
+                ">&times;</button>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Auto remove after duration
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.animation = 'slideOutRight 0.3s ease-out';
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }
+            }, duration);
+            
+            // Add slide out animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideOutRight {
+                    0% {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+            `;
+            if (!document.head.querySelector('style[data-notification-animations]')) {
+                style.setAttribute('data-notification-animations', 'true');
+                document.head.appendChild(style);
+            }
+        };
+    </script>
+</body>
+</html>

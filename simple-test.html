@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Database Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .app { border: 1px solid #ccc; margin: 10px 0; padding: 15px; }
+        .error { color: red; background: #ffe6e6; padding: 10px; }
+        .success { color: green; background: #e6ffe6; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Simple Database Test</h1>
+    <button onclick="loadApps()">Load Applications</button>
+    <button onclick="clearDB()">Clear Database</button>
+    <button onclick="createTestData()">Create Test Data</button>
+    
+    <div id="status"></div>
+    <div id="apps"></div>
+
+    <script>
+        async function loadApps() {
+            document.getElementById('status').innerHTML = 'Loading...';
+            try {
+                const response = await fetch('http://localhost:3000/api/applications');
+                const data = await response.json();
+                
+                document.getElementById('status').innerHTML = `<div class="success">Found ${data.count} applications</div>`;
+                
+                let html = '';
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach(app => {
+                        html += `<div class="app">
+                            <h3>${app.fullName || 'No Name'}</h3>
+                            <p>Account: ${app.accountNumber || 'No Account Number'}</p>
+                            <p>Type: ${app.accountType || 'No Account Type'}</p>
+                            <p>Email: ${app.email || 'No Email'}</p>
+                            <p>Mobile: ${app.mobile || 'No Mobile'}</p>
+                            <p>City: ${app.city || app.address?.city || 'No City'}</p>
+                            <p>State: ${app.state || app.address?.state || 'No State'}</p>
+                        </div>`;
+                    });
+                } else {
+                    html = '<p>No applications found</p>';
+                }
+                
+                document.getElementById('apps').innerHTML = html;
+                console.log('Full API Response:', data);
+            } catch (error) {
+                document.getElementById('status').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                console.error('Error:', error);
+            }
+        }
+        
+        async function clearDB() {
+            if (!confirm('Clear all data?')) return;
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/applications/clear', {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                document.getElementById('status').innerHTML = `<div class="success">${data.message}</div>`;
+                document.getElementById('apps').innerHTML = '';
+            } catch (error) {
+                document.getElementById('status').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+        
+        async function createTestData() {
+            const testAccount = {
+                accountType: 'savings',
+                firstName: 'Test',
+                lastName: 'User',
+                dateOfBirth: '1990-01-01',
+                gender: 'male',
+                mobile: '1234567890',
+                email: 'test@test.com',
+                city: 'TestCity',
+                state: 'maharashtra',
+                addressProof: 'aadhar'
+            };
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testAccount)
+                });
+                const data = await response.json();
+                document.getElementById('status').innerHTML = `<div class="success">Created test account: ${data.accountDetails?.accountNumber}</div>`;
+                loadApps(); // Reload to show new data
+            } catch (error) {
+                document.getElementById('status').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+        
+        // Auto-load on page load
+        window.onload = loadApps;
+    </script>
+</body>
+</html>

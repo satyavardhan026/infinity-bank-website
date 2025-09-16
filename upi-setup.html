@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Setup - Infinity Bank</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        .upi-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upi-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .upi-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .upi-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+
+        .benefit-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .benefit-desc {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Setup Section */
+        .setup-section {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .setup-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .setup-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .setup-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .setup-subtitle {
+            color: #718096;
+            font-size: 18px;
+        }
+
+        /* Setup Steps */
+        .setup-steps {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .step-progress {
+            background: #f7fafc;
+            padding: 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .progress-indicators {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .progress-step.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .progress-step.completed {
+            background: #48bb78;
+            color: white;
+        }
+
+        .progress-step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .progress-step.active .progress-step-number,
+        .progress-step.completed .progress-step-number {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Form Steps */
+        .step-content {
+            padding: 40px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .step-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #000000;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #000;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background:#1f2937;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #f56565;
+        }
+
+        .form-input.success {
+            border-color: #48bb78;
+
+        }
+
+        .error-message {
+            color: #f56565;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #48bb78;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* VPA Creation */
+        .vpa-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .vpa-suggestion {
+            padding: 15px;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .vpa-suggestion:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .vpa-suggestion.selected {
+            border-color: #667eea;
+            background: #e6fffa;
+        }
+
+        .vpa-preview {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .vpa-handle {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        /* PIN Setup */
+        .pin-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .pin-input {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background:#1f2937;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .pin-strength {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .pin-requirements {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0;
+        }
+
+        .pin-requirements li {
+            padding: 8px 0;
+            color: #718096;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pin-requirements li.valid {
+            color: #48bb78;
+        }
+
+        .pin-requirements li.invalid {
+            color: #f56565;
+        }
+
+        /* Account Selection */
+        .account-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .account-item {
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .account-item:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .account-item.selected {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .account-type {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .account-status {
+            background: #48bb78;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .account-number {
+            color: #718096;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .account-balance {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        /* Navigation */
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a67d8, #6b4f9a);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #718096;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn:disabled {
+            background: #e2e8f0;
+            color: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-loader {
+            display: none;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Success Section */
+        .success-section {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            margin: 0 auto 30px;
+        }
+
+        .success-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            color: #718096;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .upi-id-display {
+            background: #f0fff4;
+            border: 2px solid #48bb78;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .upi-id-label {
+            color: #38a169;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .upi-id-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        .next-steps {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .next-steps-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .next-steps-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps-list li {
+            padding: 8px 0;
+            color: #4a5568;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .next-steps-list li::before {
+            content: '✓';
+            color: #48bb78;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .upi-benefits {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .progress-indicators {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .pin-input-group {
+                gap: 10px;
+            }
+
+            .pin-input {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .step-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+       <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>Infinity Bank of India</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link active">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="services.html" class="nav-link">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="upi-hero">
+        <div class="upi-container">
+            <h1 class="hero-title">UPI Payment Setup</h1>
+            <p class="hero-subtitle">Set up your UPI ID in minutes and enjoy instant, secure payments 24/7. No more cash, no more cards - just seamless digital transactions.</p>
+            
+            <div class="upi-benefits">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="benefit-title">Instant Payments</h3>
+                    <p class="benefit-desc">Send and receive money instantly, 24/7 including weekends and holidays</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="benefit-title">Secure & Safe</h3>
+                    <p class="benefit-desc">Bank-grade security with PIN and biometric authentication</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="benefit-title">Mobile First</h3>
+                    <p class="benefit-desc">Designed for smartphones with easy QR code scanning</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="benefit-title">Zero Charges</h3>
+                    <p class="benefit-desc">No transaction fees for peer-to-peer transfers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Setup Section -->
+    <section class="setup-section">
+        <div class="setup-container">
+            <div class="setup-header">
+                <h2 class="setup-title">Create Your UPI ID</h2>
+                <p class="setup-subtitle">Follow these simple steps to set up your UPI payment system</p>
+            </div>
+
+            <div class="setup-steps">
+                <!-- Progress Indicator -->
+                <div class="step-progress">
+                    <div class="progress-indicators">
+                        <div class="progress-step active" data-step="1">
+                            <div class="progress-step-number">1</div>
+                            <span>Account</span>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <div class="progress-step-number">2</div>
+                            <span>UPI ID</span>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <div class="progress-step-number">3</div>
+                            <span>PIN Setup</span>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <div class="progress-step-number">4</div>
+                            <span>Complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step Content -->
+                <div class="step-content">
+                    <form id="upiSetupForm">
+                        <!-- Step 1: Account Selection -->
+                        <div class="step active" id="step-1">
+                            <div class="step-header">
+                                <h3 class="step-title">Select Your Account</h3>
+                                <p class="step-description">Choose the bank account you want to link with your UPI ID</p>
+                            </div>
+                            
+                            <div class="account-list">
+                                <div class="account-item" data-account="savings">
+                                    <div class="account-header">
+                                        <div class="account-type">Savings Account</div>
+                                        <div class="account-status">Active</div>
+                                    </div>
+                                    <div class="account-number">Account: **** **** 1234</div>
+                                    <div class="account-balance">Available Balance: ₹2,45,680.50</div>
+                                </div>
+                                
+                                <div class="account-item" data-account="current">
+                                    <div class="account-header">
+                                        <div class="account-type">Current Account</div>
+                                        <div class="account-status">Active</div>
+                                    </div>
+                                    <div class="account-number">Account: **** **** 5678</div>
+                                    <div class="account-balance">Available Balance: ₹89,543.20</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: UPI ID Creation -->
+                        <div class="step" id="step-2">
+                            <div class="step-header">
+                                <h3 class="step-title">Create Your UPI ID</h3>
+                                <p class="step-description">Choose a unique UPI ID that people can use to send you money</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Choose your UPI handle</label>
+                                <div class="vpa-suggestions">
+                                    <div class="vpa-suggestion" data-handle="infinitybank">
+                                        <div class="vpa-preview">@infinitybank</div>
+                                        <div class="vpa-handle">Recommended</div>
+                                    </div>
+                                    <div class="vpa-suggestion" data-handle="infbank">
+                                        <div class="vpa-preview">@infbank</div>
+                                        <div class="vpa-handle">Short & Simple</div>
+                                    </div>
+                                    <div class="vpa-suggestion" data-handle="infinity">
+                                        <div class="vpa-preview">@infinity</div>
+                                        <div class="vpa-handle">Easy to Remember</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Enter your preferred UPI ID prefix</label>
+                                <input type="text" id="upiPrefix" class="form-input" placeholder="yourname" maxlength="20">
+                                <div id="upiPrefixError" class="error-message"></div>
+                                <div id="upiPrefixSuccess" class="success-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Your UPI ID will be:</label>
+                                <div style="padding: 15px; background: #f7fafc; border-radius: 10px; font-weight: 600; color: #2d3748; font-family: 'Courier New', monospace; text-align: center; font-size: 18px;" id="upiPreview">
+                                    yourname@infinitybank
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: PIN Setup -->
+                        <div class="step" id="step-3">
+                            <div class="step-header">
+                                <h3 class="step-title">Set Your UPI PIN</h3>
+                                <p class="step-description">Create a secure 4 or 6-digit PIN for UPI transactions</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Choose PIN length</label>
+                                <div style="display: flex; gap: 20px; justify-content: center;">
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="radio" name="pinLength" value="4" checked>
+                                        <span>4-digit PIN</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="radio" name="pinLength" value="6">
+                                        <span>6-digit PIN</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Enter your UPI PIN</label>
+                                <div class="pin-input-group" id="pinInputGroup">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="0">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="1">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="2">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="3">
+                                </div>
+                                <div id="pinError" class="error-message" style="text-align: center;"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirm your UPI PIN</label>
+                                <div class="pin-input-group" id="confirmPinInputGroup">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="0">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="1">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="2">
+                                    <input type="password" class="pin-input" maxlength="1" data-index="3">
+                                </div>
+                                <div id="confirmPinError" class="error-message" style="text-align: center;"></div>
+                            </div>
+                            
+                            <div class="pin-strength">
+                                <strong>PIN Security Tips:</strong>
+                                <ul class="pin-requirements">
+                                    <li>Use a unique PIN that's not your ATM PIN</li>
+                                    <li>Don't use easily guessable combinations like 1234 or 0000</li>
+                                    <li>Avoid using your birthday or phone number</li>
+                                    <li>Keep your PIN confidential and don't share with anyone</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Success -->
+                        <div class="step" id="step-4">
+                            <div class="success-section">
+                                <div class="success-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h3 class="success-title">UPI Setup Complete!</h3>
+                                <p class="success-message">Congratulations! Your UPI ID has been successfully created and is ready to use.</p>
+                                
+                                <div class="upi-id-display">
+                                    <div class="upi-id-label">Your UPI ID:</div>
+                                    <div class="upi-id-value" id="finalUpiId">demo@infinitybank</div>
+                                </div>
+                                
+                                <div class="next-steps">
+                                    <div class="next-steps-title">What you can do now:</div>
+                                    <ul class="next-steps-list">
+                                        <li>Share your UPI ID with friends and family to receive money</li>
+                                        <li>Scan QR codes to make instant payments</li>
+                                        <li>Pay bills, recharge mobile, and shop online</li>
+                                        <li>Transfer money to any bank account instantly</li>
+                                        <li>Set up auto-pay for recurring payments</li>
+                                    </ul>
+                                </div>
+                                
+                                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                                    <a href="internet-banking.html" class="btn btn-primary">
+                                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                                    </a>
+                                    <a href="upi-info.html" class="btn btn-secondary">
+                                        <i class="fas fa-info-circle"></i> Learn More About UPI
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="step-navigation">
+                            <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <div></div>
+                            <button type="button" class="btn btn-primary" id="nextBtn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="submit" class="btn btn-success" id="setupBtn" style="display: none;">
+                                <span class="btn-text">Complete Setup</span>
+                                <i class="fas fa-spinner btn-loader"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-university"></i>
+                        <span>Infinity Bank of India</span>
+                    </div>
+                    <p>Your trusted banking partner since 1999. We provide comprehensive financial solutions to help you achieve your dreams.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Account Opening</a></li>
+                        <li><a href="#">Loans</a></li>
+                        <li><a href="#">Credit Cards</a></li>
+                        <li><a href="#">Internet Banking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-INFINITY</li>
+                        <li><i class="fas fa-envelope"></i> info@infinitybank.in</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Infinity Bank of India. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // UPI Setup System
+        class UPISetup {
+            constructor() {
+                this.currentStep = 1;
+                this.totalSteps = 4;
+                this.selectedAccount = null;
+                this.selectedHandle = 'infinitybank';
+                this.upiPrefix = '';
+                this.upiPin = '';
+                this.confirmPin = '';
+                this.pinLength = 4;
+                
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.updatePinInputs();
+            }
+
+            bindEvents() {
+                // Navigation buttons
+                document.getElementById('nextBtn').addEventListener('click', () => this.nextStep());
+                document.getElementById('prevBtn').addEventListener('click', () => this.prevStep());
+                document.getElementById('setupBtn').addEventListener('click', (e) => this.completeSetup(e));
+
+                // Account selection
+                document.querySelectorAll('.account-item').forEach(item => {
+                    item.addEventListener('click', (e) => this.selectAccount(e));
+                });
+
+                // UPI handle selection
+                document.querySelectorAll('.vpa-suggestion').forEach(suggestion => {
+                    suggestion.addEventListener('click', (e) => this.selectHandle(e));
+                });
+
+                // UPI prefix input
+                document.getElementById('upiPrefix').addEventListener('input', (e) => this.updateUpiPreview(e));
+                document.getElementById('upiPrefix').addEventListener('blur', () => this.validateUpiPrefix());
+
+                // PIN length change
+                document.querySelectorAll('input[name="pinLength"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => this.changePinLength(e));
+                });
+
+                // PIN inputs
+                this.setupPinInputs();
+            }
+
+            selectAccount(e) {
+                document.querySelectorAll('.account-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                
+                e.currentTarget.classList.add('selected');
+                this.selectedAccount = e.currentTarget.dataset.account;
+            }
+
+            selectHandle(e) {
+                document.querySelectorAll('.vpa-suggestion').forEach(suggestion => {
+                    suggestion.classList.remove('selected');
+                });
+                
+                e.currentTarget.classList.add('selected');
+                this.selectedHandle = e.currentTarget.dataset.handle;
+                this.updateUpiPreview();
+            }
+
+            updateUpiPreview(e) {
+                if (e) {
+                    this.upiPrefix = e.target.value.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    e.target.value = this.upiPrefix;
+                }
+                
+                const preview = document.getElementById('upiPreview');
+                const displayPrefix = this.upiPrefix || 'yourname';
+                preview.textContent = `${displayPrefix}@${this.selectedHandle}`;
+            }
+
+            validateUpiPrefix() {
+                const prefix = this.upiPrefix;
+                const errorElement = document.getElementById('upiPrefixError');
+                const successElement = document.getElementById('upiPrefixSuccess');
+                const inputElement = document.getElementById('upiPrefix');
+
+                if (!prefix) {
+                    this.showFieldError('upiPrefix', 'UPI prefix is required');
+                    return false;
+                }
+
+                if (prefix.length < 3) {
+                    this.showFieldError('upiPrefix', 'UPI prefix must be at least 3 characters');
+                    return false;
+                }
+
+                if (prefix.length > 20) {
+                    this.showFieldError('upiPrefix', 'UPI prefix must be less than 20 characters');
+                    return false;
+                }
+
+                // Simulate availability check
+                const unavailable = ['admin', 'test', 'bank', 'infinity', 'demo'];
+                if (unavailable.includes(prefix)) {
+                    this.showFieldError('upiPrefix', 'This UPI ID is not available. Please try another.');
+                    return false;
+                }
+
+                this.clearFieldError('upiPrefix');
+                inputElement.classList.add('success');
+                successElement.textContent = 'UPI ID is available!';
+                successElement.style.display = 'block';
+                return true;
+            }
+
+            changePinLength(e) {
+                this.pinLength = parseInt(e.target.value);
+                this.updatePinInputs();
+                this.clearPins();
+            }
+
+            updatePinInputs() {
+                const pinGroup = document.getElementById('pinInputGroup');
+                const confirmPinGroup = document.getElementById('confirmPinInputGroup');
+                
+                // Clear existing inputs
+                pinGroup.innerHTML = '';
+                confirmPinGroup.innerHTML = '';
+                
+                // Add new inputs based on PIN length
+                for (let i = 0; i < this.pinLength; i++) {
+                    const pinInput = document.createElement('input');
+                    pinInput.type = 'password';
+                    pinInput.className = 'pin-input';
+                    pinInput.maxLength = 1;
+                    pinInput.dataset.index = i;
+                    pinGroup.appendChild(pinInput);
+                    
+                    const confirmInput = document.createElement('input');
+                    confirmInput.type = 'password';
+                    confirmInput.className = 'pin-input';
+                    confirmInput.maxLength = 1;
+                    confirmInput.dataset.index = i;
+                    confirmPinGroup.appendChild(confirmInput);
+                }
+                
+                this.setupPinInputs();
+            }
+
+            setupPinInputs() {
+                // PIN input handling
+                document.querySelectorAll('#pinInputGroup .pin-input').forEach((input, index) => {
+                    input.addEventListener('input', (e) => this.handlePinInput(e, 'pin'));
+                    input.addEventListener('keydown', (e) => this.handlePinKeydown(e, 'pin'));
+                });
+                
+                document.querySelectorAll('#confirmPinInputGroup .pin-input').forEach((input, index) => {
+                    input.addEventListener('input', (e) => this.handlePinInput(e, 'confirm'));
+                    input.addEventListener('keydown', (e) => this.handlePinKeydown(e, 'confirm'));
+                });
+            }
+
+            handlePinInput(e, type) {
+                const input = e.target;
+                const index = parseInt(input.dataset.index);
+                const value = e.target.value;
+                
+                // Only allow numbers
+                if (!/^\d$/.test(value)) {
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Update PIN value
+                if (type === 'pin') {
+                    const pinArray = this.upiPin.split('');
+                    pinArray[index] = value;
+                    this.upiPin = pinArray.join('').padEnd(this.pinLength, '');
+                } else {
+                    const confirmArray = this.confirmPin.split('');
+                    confirmArray[index] = value;
+                    this.confirmPin = confirmArray.join('').padEnd(this.pinLength, '');
+                }
+                
+                // Move to next input
+                if (value && index < this.pinLength - 1) {
+                    const nextInput = document.querySelector(`#${type === 'pin' ? 'pinInputGroup' : 'confirmPinInputGroup'} .pin-input[data-index="${index + 1}"]`);
+                    if (nextInput) {
+                        nextInput.focus();
+                    }
+                }
+            }
+
+            handlePinKeydown(e, type) {
+                const input = e.target;
+                const index = parseInt(input.dataset.index);
+                
+                if (e.key === 'Backspace' && !input.value && index > 0) {
+                    const prevInput = document.querySelector(`#${type === 'pin' ? 'pinInputGroup' : 'confirmPinInputGroup'} .pin-input[data-index="${index - 1}"]`);
+                    if (prevInput) {
+                        prevInput.focus();
+                        prevInput.value = '';
+                        
+                        // Update PIN value
+                        if (type === 'pin') {
+                            const pinArray = this.upiPin.split('');
+                            pinArray[index - 1] = '';
+                            this.upiPin = pinArray.join('').padEnd(this.pinLength, '');
+                        } else {
+                            const confirmArray = this.confirmPin.split('');
+                            confirmArray[index - 1] = '';
+                            this.confirmPin = confirmArray.join('').padEnd(this.pinLength, '');
+                        }
+                    }
+                }
+            }
+
+            clearPins() {
+                this.upiPin = '';
+                this.confirmPin = '';
+                document.querySelectorAll('.pin-input').forEach(input => {
+                    input.value = '';
+                });
+            }
+
+            nextStep() {
+                if (!this.validateCurrentStep()) {
+                    return;
+                }
+
+                if (this.currentStep < this.totalSteps) {
+                    this.hideStep(this.currentStep);
+                    this.currentStep++;
+                    this.showStep(this.currentStep);
+                    this.updateProgress();
+                    this.updateNavigation();
+                }
+            }
+
+            prevStep() {
+                if (this.currentStep > 1) {
+                    this.hideStep(this.currentStep);
+                    this.currentStep--;
+                    this.showStep(this.currentStep);
+                    this.updateProgress();
+                    this.updateNavigation();
+                }
+            }
+
+            validateCurrentStep() {
+                switch (this.currentStep) {
+                    case 1:
+                        if (!this.selectedAccount) {
+                            this.showNotification('Please select a bank account', 'error');
+                            return false;
+                        }
+                        return true;
+                        
+                    case 2:
+                        if (!this.validateUpiPrefix()) {
+                            return false;
+                        }
+                        return true;
+                        
+                    case 3:
+                        return this.validatePins();
+                        
+                    default:
+                        return true;
+                }
+            }
+
+            validatePins() {
+                const pin = this.upiPin.trim();
+                const confirmPin = this.confirmPin.trim();
+                
+                if (pin.length !== this.pinLength) {
+                    this.showFieldError('pin', 'Please enter complete PIN');
+                    return false;
+                }
+                
+                if (confirmPin.length !== this.pinLength) {
+                    this.showFieldError('confirmPin', 'Please enter complete confirmation PIN');
+                    return false;
+                }
+                
+                if (pin !== confirmPin) {
+                    this.showFieldError('confirmPin', 'PINs do not match');
+                    return false;
+                }
+                
+                // Check for weak PINs
+                const weakPins = ['0000', '1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999', '1234', '0123'];
+                if (weakPins.includes(pin)) {
+                    this.showFieldError('pin', 'Please choose a more secure PIN');
+                    return false;
+                }
+                
+                this.clearFieldError('pin');
+                this.clearFieldError('confirmPin');
+                return true;
+            }
+
+            showStep(step) {
+                document.getElementById(`step-${step}`).classList.add('active');
+            }
+
+            hideStep(step) {
+                document.getElementById(`step-${step}`).classList.remove('active');
+            }
+
+            updateProgress() {
+                document.querySelectorAll('.progress-step').forEach((step, index) => {
+                    const stepNumber = index + 1;
+                    step.classList.remove('active', 'completed');
+                    
+                    if (stepNumber < this.currentStep) {
+                        step.classList.add('completed');
+                    } else if (stepNumber === this.currentStep) {
+                        step.classList.add('active');
+                    }
+                });
+            }
+
+            updateNavigation() {
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                const setupBtn = document.getElementById('setupBtn');
+
+                if (this.currentStep === 1) {
+                    prevBtn.style.display = 'none';
+                } else {
+                    prevBtn.style.display = 'flex';
+                }
+
+                if (this.currentStep === 3) {
+                    nextBtn.style.display = 'none';
+                    setupBtn.style.display = 'flex';
+                } else if (this.currentStep === 4) {
+                    nextBtn.style.display = 'none';
+                    setupBtn.style.display = 'none';
+                    prevBtn.style.display = 'none';
+                } else {
+                    nextBtn.style.display = 'flex';
+                    setupBtn.style.display = 'none';
+                }
+            }
+
+            async completeSetup(e) {
+                e.preventDefault();
+
+                if (!this.validateCurrentStep()) {
+                    return;
+                }
+
+                this.showLoading(true);
+
+                try {
+                    // Simulate setup process
+                    await this.simulateDelay(2000);
+                    
+
+                    // Generate final UPI ID
+                    const finalUpiId = `${this.upiPrefix}@${this.selectedHandle}`;
+                    document.getElementById('finalUpiId').textContent = finalUpiId;
+
+                     // Move to success step
+                    this.nextStep()
+
+                    this.showNotification('UPI setup completed successfully!', 'success');
+
+                } catch (error) {
+                    this.showNotification('Setup failed. Please try again.', 'error');
+                } finally {
+                    this.showLoading(false);
+                }
+            }
+
+            showFieldError(fieldName, message) {
+                const errorElement = document.getElementById(`${fieldName}Error`);
+                if (errorElement) {
+                    errorElement.textContent = message;
+                    errorElement.style.display = 'block';
+                }
+            }
+
+            clearFieldError(fieldName) {
+                const errorElement = document.getElementById(`${fieldName}Error`);
+                const successElement = document.getElementById(`${fieldName}Success`);
+                const inputElement = document.getElementById(fieldName);
+                
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+                
+                if (successElement) {
+                    successElement.style.display = 'none';
+                }
+                
+                if (inputElement) {
+                    inputElement.classList.remove('error', 'success');
+                }
+            }
+
+            showLoading(show) {
+                const btn = document.getElementById('setupBtn');
+                const btnText = btn.querySelector('.btn-text');
+                const btnLoader = btn.querySelector('.btn-loader');
+
+                if (show) {
+                    btnText.style.display = 'none';
+                    btnLoader.style.display = 'inline';
+                    btn.disabled = true;
+                } else {
+                    btnText.style.display = 'inline';
+                    btnLoader.style.display = 'none';
+                    btn.disabled = false;
+                }
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#48bb78' : type === 'error' ? '#f56565' : '#4299e1'};
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                    z-index: 10000;
+                    transform: translateX(400px);
+                    transition: transform 0.3s ease;
+                    max-width: 400px;
+                `;
+                
+                notification.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 5000);
+            }
+
+            simulateDelay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        // Initialize UPI Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            new UPISetup();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
